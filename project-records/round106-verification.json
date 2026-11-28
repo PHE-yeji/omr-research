@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-29",
+  "branch": "codex/multiscale-head-evidence",
+  "feature_commit": "9a85269e40a881212f3bc4508d478384ba997cea",
+  "pull_request": 4,
+  "draft": true,
+  "merged": false,
+  "stable_entry": "round101/recognize_page.py",
+  "experimental_entry": "round106/recognize_page.py",
+  "goal_complete": false,
+  "fixed_size_policy": {
+    "primary": "round102.trial_size(native, explicit_factor)",
+    "neighbor": "max(640, primary - 32)",
+    "maximum_views": 2,
+    "whole_page_winner_selection": false
+  },
+  "cohort": {
+    "inputs": 38,
+    "untouched_alternate_predictions": 76,
+    "primary_only_additions": 50,
+    "paired_additions": 56,
+    "neighbor_only_additions": 6,
+    "strong_conflicts": 0,
+    "weak_rhythm_review_groups": 2,
+    "native_symbols_and_tokens_preserved": true,
+    "final_code_replay38_exact": true
+  },
+  "tests": {
+    "suites": [
+      {
+        "suite": "round98",
+        "tests": 19,
+        "exit_code": 0,
+        "seconds": 17.2
+      },
+      {
+        "suite": "round99",
+        "tests": 18,
+        "exit_code": 0,
+        "seconds": 33.11
+      },
+      {
+        "suite": "round101",
+        "tests": 8,
+        "exit_code": 0,
+        "seconds": 7.09
+      },
+      {
+        "suite": "round102",
+        "tests": 3,
+        "exit_code": 0,
+        "seconds": 0.12
+      },
+      {
+        "suite": "round103",
+        "tests": 16,
+        "exit_code": 0,
+        "seconds": 5.91
+      },
+      {
+        "suite": "round104",
+        "tests": 23,
+        "exit_code": 0,
+        "seconds": 14.31
+      },
+      {
+        "suite": "round105",
+        "tests": 21,
+        "exit_code": 0,
+        "seconds": 40.8
+      },
+      {
+        "suite": "round106",
+        "tests": 13,
+        "exit_code": 0,
+        "seconds": 2.81
+      }
+    ],
+    "total": 121,
+    "all_passed": true,
+    "portable_per_os": 55
+  },
+  "vocals": {
+    "source_pitches_onsets_durations": 126,
+    "source_lyrics": 93,
+    "slurs": 24,
+    "expected_midi_attacks": 125,
+    "actual_midi_attacks": 125,
+    "all_fields_and_bindings_pass": true
+  },
+  "clean_exercises": {
+    "final_written_pitch_onset_duration_exact": [
+      26,
+      22
+    ],
+    "actual_midi_notes": [
+      26,
+      22
+    ],
+    "midi_pitch_onset_duration_within_one_tick": true,
+    "negative_native_missing_note_detected": true,
+    "scope": "both complete final exported exercises, development reference",
+    "not_blind": true
+  },
+  "piano": {
+    "scope": "complete source measures18/19, both staves and all voices",
+    "events": 95,
+    "exact_events": 75,
+    "primary3104_exact_events": 71,
+    "unresolved_events": 20,
+    "all_notes_and_rhythm_verified": false
+  },
+  "prior_seals": {
+    "files": 5809,
+    "all_hashes_unchanged": true
+  },
+  "fresh_page3": {
+    "fresh_original_pipeline_succeeded": true,
+    "raw_fused_reading_equal": true,
+    "final_xml_bytes_equal": true,
+    "final_tree_equal": true,
+    "fresh_sha256": "ffd0b0af1bca75aa84f21179e86de7777712b7e7807a885072c831f7b8d17cbb",
+    "cached_sha256": "ffd0b0af1bca75aa84f21179e86de7777712b7e7807a885072c831f7b8d17cbb"
+  },
+  "full_cohort_exports": {
+    "status": "completed",
+    "completed": 38,
+    "all_exit_codes_zero": true,
+    "all_native_source_ids_retained": true,
+    "previous_experiment_final_xml_identical": 33,
+    "changed_final_xml_pages": 5,
+    "scope": "all38, retained same-source OCR and geometry; not fresh OCR on every page",
+    "source_checked_old_additions_retained": 9,
+    "additional_old_input_notes_source_checked": 2,
+    "source_addition_lyrics_preserved": true,
+    "evaluation": "round106/full-cohort-evaluation-v2.json"
+  },
+  "private_originals_models_predictions_uploaded": false,
+  "whole_score_accuracy_verified": false,
+  "clef_midi_controls_retained": 17,
+  "ci": {
+    "verified_feature_commit": "9a85269e40a881212f3bc4508d478384ba997cea",
+    "pull_request_run": 46177967250,
+    "windows": "success",
+    "linux": "success",
+    "portable_per_os": 55
+  },
+  "evaluation_failures_preserved": [
+    "round106/await-and-evaluate-v1.log: evaluator map shadowed by clef layout; fixed and rerun v2",
+    "round106/clean-exercises-raw-evaluation-v1.json: reference omitted key-signature Eb; source reference v2 corrected without inference change"
+  ]
+}

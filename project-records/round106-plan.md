@@ -10,8 +10,8 @@
 
 ## Execution
 
-- [ ] Write failing selection, size-policy, conflict/native-preservation and source-hash tests; implement pure scale fusion and owning case creation.
-- [ ] Generate the two predetermined alternate sizes for all38 original inputs without score-reference input; preserve their separate raw predictions.
-- [ ] Replay PDF and changed older cases through all stages; establish independent source references for complete affected piano measures and compare pitches/voices/onsets/durations, plus old vocal/lyrics/slur/MIDI controls.
-- [ ] Run fresh-image pipeline with the same bounded size policy and inspect final score; preserve unresolved rhythm errors explicitly.
-- [ ] Run regressions/seals and push branch/PR with exact verified scope and remaining full-score/free-cadenza/lyrics work.
+- [x] Write failing selection, size-policy, conflict/native-preservation and source-hash tests; implement pure scale fusion and owning case creation.
+- [x] Generate the two predetermined alternate sizes for all38 original inputs without score-reference input; preserve their separate raw predictions.
+- [x] Replay all38 cases through all stages; establish independent source references for complete affected piano measures and compare pitches/voices/onsets/durations, plus old vocal/lyrics/slur/MIDI controls. Piano remains75/95; unresolved events are retained.
+- [x] Run fresh-image pipeline with the same bounded size policy and inspect final score; preserve unresolved rhythm errors explicitly.
+- [x] Run121 regressions and historical seals; push experimental PR #4. Whole-score/free-cadenza/complete-lyrics acceptance remains open. Final verification: `round106-verification.json`.
