@@ -21,6 +21,7 @@ python -m unittest discover -s round104 -p test_tie_context.py -v
 python -m unittest discover -s round104 -p test_tree_contract.py -v
 python -m unittest discover -s round105 -p test_clef_state.py -v
 python -m unittest discover -s round105 -p test_clef_contract.py -v
+python -m unittest discover -s round106 -p test_scale_fusion.py -v
 ```
 
 GitHub Actions 在 Linux 和 Windows 运行上述检查。它们验证源码边界和工作流组装，不代表图片识别准确率。
@@ -47,6 +48,7 @@ python -X utf8 round103/recognize_page.py --image INPUT.png --factor 1.476923076
 python -X utf8 round104/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_TIE_CONTEXT_DIRECTORY
 python tools/fetch_clef_fonts.py
 python -X utf8 round105/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_CLEF_CONTEXT_DIRECTORY
+python -X utf8 round106/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_PAIRED_SCALE_DIRECTORY
 ```
 
 输出目录必须全新。第二条是分辨率实验，不能按音符更多自动选胜者。它恢复部分漏音，也可能破坏原本正确的还原号。第三条保留原生读数，只追加有原图与独立几何支持的漏音，仍是实验入口；已有两组假延音线未修。
@@ -54,6 +56,10 @@ python -X utf8 round105/recognize_page.py --image INPUT.png --factor 1.476923076
 第四条在新的有来源证明的读谱副本中修订跨过中间同声部音符的假 tie；已恢复两处被吞掉的起音。它仍是实验入口，全局伴奏时序尚未验收。
 
 Round105 进一步验证开头谱号和同物理谱表内承接；字体须先按固定清单下载并校验，许可一并获取。不同原生尺寸按同倍率计算后不一定得到3072，不得把不同尺寸的结果混作一次复现。
+
+Round106 按固定倍率计算主尺寸，再使用小32像素的相邻尺寸。只追加原生没有、且由原图墨迹、独立几何和严格模型字段支持的符头；不按人工答案或数量选择整页。原生字段保留，新增音符的完整节奏仍需另行核对。模型未定比例的连音原标签保留，不转换为固定比例。
+
+本地完整回归可运行 `python -X utf8 round106/run_tests.py --out NEW_TEST_DIRECTORY`；该命令包含依赖本地私有数据的测试。GitHub Actions 只执行其中的可移植测试。
 
 ## 数据与依赖
 
