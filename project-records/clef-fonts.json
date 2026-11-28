@@ -1,0 +1,33 @@
+{
+  "files": [
+    {
+      "file": "Bravura.otf",
+      "url": "https://raw.githubusercontent.com/steinbergmedia/bravura/37b194378b710cc40e406ab6c4b07608bb9548ae/redist/otf/Bravura.otf",
+      "bytes": 889228,
+      "sha256": "cdf0f893ee1fdb64b7f6713d71ee0dcfc349c0ac01429a8e451b01a9e79f5f3b",
+      "upstream_commit": "37b194378b710cc40e406ab6c4b07608bb9548ae"
+    },
+    {
+      "file": "Bravura-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/steinbergmedia/bravura/a8a5bee5436428fefbf89c50e0bc59ccd8ca796b/LICENSE.txt",
+      "bytes": 4420,
+      "sha256": "bdca252186865f3b2c0e76da4a4e335c14ba1d37f80194fca254ddfa88e84fbf",
+      "upstream_commit": "a8a5bee5436428fefbf89c50e0bc59ccd8ca796b"
+    },
+    {
+      "file": "Leland.otf",
+      "url": "https://raw.githubusercontent.com/MuseScoreFonts/Leland/d91cf5d21045e2c294541676ad386b7ffb4ac881/Leland.otf",
+      "bytes": 89132,
+      "sha256": "293788a40584b1908e3a0f219833f6a13e9a1aaf671e08fd26ad18fad2631b35",
+      "upstream_commit": "d91cf5d21045e2c294541676ad386b7ffb4ac881"
+    },
+    {
+      "file": "Leland-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/MuseScoreFonts/Leland/2501b3882a6df40e8dcf0b3098f38db7fb1acd98/LICENSE.txt",
+      "bytes": 4400,
+      "sha256": "5267f6c8e8bac5b78ac024be1bc6e325eb3621485647902fb684cc41e22ffc11",
+      "upstream_commit": "2501b3882a6df40e8dcf0b3098f38db7fb1acd98"
+    }
+  ],
+  "license": "Each upstream font and its original SIL Open Font License are downloaded together; no font binaries included in this repository."
+}

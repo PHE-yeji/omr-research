@@ -19,6 +19,8 @@ python -m unittest discover -s round102 -p 'test_*.py' -v
 python -m unittest discover -s round103 -p test_missing_heads.py -v
 python -m unittest discover -s round104 -p test_tie_context.py -v
 python -m unittest discover -s round104 -p test_tree_contract.py -v
+python -m unittest discover -s round105 -p test_clef_state.py -v
+python -m unittest discover -s round105 -p test_clef_contract.py -v
 ```
 
 GitHub Actions 在 Linux 和 Windows 运行上述检查。它们验证源码边界和工作流组装，不代表图片识别准确率。
@@ -43,11 +45,15 @@ python -X utf8 round101/recognize_page.py --image INPUT.png --out NEW_DIRECTORY
 python -X utf8 round102/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_EXPERIMENT_DIRECTORY
 python -X utf8 round103/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_LOCAL_RECOVERY_DIRECTORY
 python -X utf8 round104/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_TIE_CONTEXT_DIRECTORY
+python tools/fetch_clef_fonts.py
+python -X utf8 round105/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_CLEF_CONTEXT_DIRECTORY
 ```
 
 输出目录必须全新。第二条是分辨率实验，不能按音符更多自动选胜者。它恢复部分漏音，也可能破坏原本正确的还原号。第三条保留原生读数，只追加有原图与独立几何支持的漏音，仍是实验入口；已有两组假延音线未修。
 
 第四条在新的有来源证明的读谱副本中修订跨过中间同声部音符的假 tie；已恢复两处被吞掉的起音。它仍是实验入口，全局伴奏时序尚未验收。
+
+Round105 进一步验证开头谱号和同物理谱表内承接；字体须先按固定清单下载并校验，许可一并获取。不同原生尺寸按同倍率计算后不一定得到3072，不得把不同尺寸的结果混作一次复现。
 
 ## 数据与依赖
 
