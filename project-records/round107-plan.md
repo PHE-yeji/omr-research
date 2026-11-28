@@ -16,6 +16,6 @@ Ruling：本步骤保留既有voice编号，不执行新增音符或声部分配
 - [x] 测试先行实现纯MusicXML局部时轴事务和不变性契约，再接原图证据规划。
 - [x] 同规则扫描全部38页，完整核对95事件钢琴参照、48音练习、人声/歌词/17谱号MIDI及原有来源。
 - [x] 新图入口、105个选中音的实际MIDI（保留未通过项）、有效渲染和旧封存核验。结果见`round107-results.md`。
-- [ ] 提交推送实验分支/草稿PR并确认最终CI，保留未解决变音和其他整谱失败。
+- [x] 提交推送实验分支/草稿PR #5；功能提交Windows/Linux CI均通过，各64项。保留未解决变音、MIDI和其他整谱失败。
 
 复用：`rhythm/beam_graph.py`、`rhythm/source_subbeams.py`、`rhythm/tuplet_digits.py`及原来源manifest。MusicXML官方示例以time-modification的3/2和notations/tuplet分别表示三连音时值与分组，不以XML有效性代替音乐正确。

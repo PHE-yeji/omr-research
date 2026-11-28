@@ -200,7 +200,10 @@
     "whole_score_visual_accuracy_verified": false
   },
   "ci": {
-    "status": "pending_push",
+    "verified_feature_commit": "7bdca8b0264a6224b3e7dd8241180a1fe72c1524",
+    "pull_request_run": 46185849317,
+    "linux": "success",
+    "windows": "success",
     "portable_per_os": 64
   },
   "private_scores_models_predictions_references_uploaded": false,
@@ -211,5 +214,9 @@
     "all-groups-source-midi-diagnostic-v5.log: same-pitch MIDI ambiguity",
     "cli-midi-negative-v1.json: diagnostic saved and process exited1",
     "midi-inspection-red-v1.log and midi-coverage-red-v1.log: regression tests fail before evaluator changes"
-  ]
+  ],
+  "feature_commit": "7bdca8b0264a6224b3e7dd8241180a1fe72c1524",
+  "pull_request": 5,
+  "draft": true,
+  "merged": false
 }
