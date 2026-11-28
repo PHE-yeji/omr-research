@@ -1,6 +1,6 @@
 # 2026-11-29 Git baseline
 
-后续实验：[Round103 局部漏音恢复](round103-results.md)。稳定入口仍为 Round101；Round103 尚有两组假延音线，未合并为默认方案。
+后续实验：[Round103 局部漏音恢复](round103-results.md)、[Round104 延音线/连奏判别](round104-results.md)。Round104 已修复两组假延音线并验证实际 MIDI 起音；稳定入口仍为 Round101，整谱验收尚未完成。
 
 这是现有研究的源码与测试基线，尚未达成整谱完美识别。
 

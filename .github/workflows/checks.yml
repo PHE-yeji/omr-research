@@ -24,3 +24,7 @@ jobs:
         run: python -m unittest discover -s round102 -p "test_*.py" -v
       - name: Test source-supported missing head recovery
         run: python -m unittest discover -s round103 -p test_missing_heads.py -v
+      - name: Test source-supported tie and slur context
+        run: python -m unittest discover -s round104 -p test_tie_context.py -v
+      - name: Test tie revision XML contract
+        run: python -m unittest discover -s round104 -p test_tree_contract.py -v

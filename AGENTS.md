@@ -4,6 +4,7 @@
 - Use `codex/<topic>` branches for new changes. Keep `main` as a tested baseline. Use pull requests to review experiments before promoting them.
 - Stable image entry: `round101/recognize_page.py`. Alternate-resolution experiment: `round102/recognize_page.py`, with an explicit factor. Higher resolution has a verified accidental regression and is not the default.
 - Source-supported local append experiment: `round103/recognize_page.py`, with an explicit factor. It preserves native symbols/tokens and recovers missed heads. Known D–E–D slur/tie confusion still produces two missing MIDI re-attacks; do not promote it as fully correct playback. See `project-records/round103-results.md`.
+- Round104 (`round104/recognize_page.py`) fixes that D–E–D tie/slur failure in a new source-proved reading while preserving raw predictions. Source 24/24 slurs and 125/125 expected MIDI attacks verified; full piano/global timing still open. Next source issue: actual opening F4 is misread as an initial G2 because of genuine internal clef changes (new PDF source m18/19). See `project-records/round104-results.md`.
 - Preserve sealed historical rounds, first predictions, failures, model outputs and logs. Add new rounds/output directories instead of overwriting old evidence.
 - Never infer musical accuracy from MusicXML validity, import success, note counts or CI success. Keep partial verification and full-score acceptance distinct.
 - Manual references are evaluation-only. Do not feed expected pitches, counts, lyrics or source-specific answers into inference or candidate selection.

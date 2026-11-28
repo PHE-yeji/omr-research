@@ -1,0 +1,20 @@
+{
+  "repository": "PHE-yeji/omr-research",
+  "branch": "codex/source-tie-context",
+  "base_branch": "codex/local-head-recovery",
+  "feature_commit": "2f52a3221816a485e5d789f8f36005037491b91e",
+  "pull_request": 2,
+  "draft": true,
+  "merged": false,
+  "stable_default_changed": false,
+  "source_and_portable_ci": {
+    "push_run": 46171959629,
+    "pull_request_run": 46172005957,
+    "windows": "success",
+    "linux": "success",
+    "portable_tests_per_os": 34,
+    "private_score_gpu_regression_in_ci": false
+  },
+  "original_score_data_uploaded": false,
+  "whole_recognition_goal_complete": false
+}

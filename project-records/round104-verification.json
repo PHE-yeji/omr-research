@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-29",
+  "branch": "codex/source-tie-context",
+  "base_branch": "codex/local-head-recovery",
+  "stable_default": "round101",
+  "new_experiment": "round104",
+  "source_case_revision": {
+    "tie_start_flags_changed": 2,
+    "layout_symbol_ids_exact": true,
+    "only_tie_slur_xml_changes": true,
+    "changed_source_measures": [
+      13,
+      31
+    ],
+    "other_four_pdf_pages_byte_identical": true
+  },
+  "new_pdf": {
+    "pages": 6,
+    "vocal_written_pitch_onset_duration_matches": 126,
+    "lyric_text_and_onset_matches": 93,
+    "slur_spans_matched": 24,
+    "slur_spans_expected": 24,
+    "spurious_vocal_ties": 0,
+    "true_final_tie_retained": true,
+    "vocal_midi_attacks_expected": 125,
+    "vocal_midi_attacks_actual": 125,
+    "missing_or_extra_midi_attacks": 0,
+    "global_score_timing_verified": false,
+    "piano_all_notes_and_rhythm_verified": false
+  },
+  "fresh_original_image": {
+    "page": 5,
+    "fresh_detection_geometry_and_ocr": true,
+    "written_vocal_notes": 27,
+    "lyrics": 22,
+    "slurs": 4,
+    "midi_attacks": 27,
+    "candidate_sha256": "13a199b8a61789beb4feeed0c70d9dd664003668cf88c014f6a2614e5c32db8a",
+    "equals_same_source_cached_final_xml": true
+  },
+  "old_cases": {
+    "pages": 32,
+    "changed_readings": 0,
+    "source_xml_byte_identical": 32,
+    "owning_replay_and_source_evidence_checked": true
+  },
+  "tests": {
+    "suites": [
+      {
+        "suite": "round98",
+        "actual_tests": 19,
+        "exit_code": 0,
+        "seconds": 17.73
+      },
+      {
+        "suite": "round99",
+        "actual_tests": 18,
+        "exit_code": 0,
+        "seconds": 33.66
+      },
+      {
+        "suite": "round101",
+        "actual_tests": 8,
+        "exit_code": 0,
+        "seconds": 7.19
+      },
+      {
+        "suite": "round102",
+        "actual_tests": 3,
+        "exit_code": 0,
+        "seconds": 0.12
+      },
+      {
+        "suite": "round103",
+        "actual_tests": 16,
+        "exit_code": 0,
+        "seconds": 6.14
+      },
+      {
+        "suite": "round104",
+        "actual_tests": 23,
+        "exit_code": 0,
+        "seconds": 14.95
+      }
+    ],
+    "project_total": 87,
+    "portable_ci_per_os": 34,
+    "gpu_score_regression_in_ci": false
+  },
+  "history_seals": [
+    {
+      "round": 99,
+      "files_verified": 566,
+      "mismatches": 0
+    },
+    {
+      "round": 100,
+      "files_verified": 828,
+      "mismatches": 0
+    },
+    {
+      "round": 101,
+      "files_verified": 527,
+      "mismatches": 0
+    },
+    {
+      "round": 102,
+      "files_verified": 729,
+      "mismatches": 0
+    },
+    {
+      "round": 103,
+      "files_verified": 1398,
+      "mismatches": 0
+    }
+  ],
+  "next_verified_issue": "New PDF source m18/19 lower piano staff actually starts F4 and changes G2/F4 internally, but measure tokens start both bars G2. Opening/carry context must be kept separate from internal clef glyphs.",
+  "general_goal_complete": false
+}
