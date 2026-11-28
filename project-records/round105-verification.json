@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-29",
+  "branch": "codex/source-clef-context",
+  "base_branch": "codex/source-tie-context",
+  "stable_default": "round101",
+  "new_experiment": "round105",
+  "source_context_revision": {
+    "checked_input_pages": 38,
+    "changed_pages": 2,
+    "changed_measure_start_values": 3,
+    "corrected_pitch_fields_source_verified": 17,
+    "actual_corrected_midi_pitches": 17,
+    "all_other_xml_exact": true,
+    "source_note_ids_retained": true,
+    "original_internal_clef_glyphs_retained": true,
+    "unchanged_raw_xml_pages": 36,
+    "final_code_replayed38_matches_evaluated_cases": true
+  },
+  "new_pdf_vocal": {
+    "written_pitch_onset_duration_matches": 126,
+    "lyric_text_and_onset_matches": 93,
+    "slur_spans": 24,
+    "expected_midi_attacks": 125,
+    "actual_midi_attacks": 125,
+    "false_vocal_dynamics": 0,
+    "global_score_timing_verified": false,
+    "piano_all_notes_and_rhythm_verified": false
+  },
+  "fresh_page3": {
+    "new_detection_geometry_ocr": true,
+    "native_size": 2112,
+    "factor": 1.476923076923077,
+    "alternate_size": 3104,
+    "earlier_cached_diagnostic_size": 3072,
+    "whole_xml_equal_to_fixed3072": false,
+    "source_clef_revisions": 2,
+    "same_fresh_prediction_pitch_corrections": 14,
+    "actual_corrected_midi_pitches": 14,
+    "all_other_same_fresh_xml_exact": true,
+    "vocal_notes": 8,
+    "lyrics": 6,
+    "slurs": 2,
+    "vocal_midi_attacks": 8,
+    "newly_recovered_heads": 11,
+    "fixed3072_recovered_heads": 14,
+    "remaining_three_weaker_alternate_candidate_heads": true
+  },
+  "tests": {
+    "suites": [
+      {
+        "suite": "round98",
+        "tests": 19,
+        "exit_code": 0,
+        "seconds": 16.41
+      },
+      {
+        "suite": "round99",
+        "tests": 18,
+        "exit_code": 0,
+        "seconds": 32.69
+      },
+      {
+        "suite": "round101",
+        "tests": 8,
+        "exit_code": 0,
+        "seconds": 6.89
+      },
+      {
+        "suite": "round102",
+        "tests": 3,
+        "exit_code": 0,
+        "seconds": 0.11
+      },
+      {
+        "suite": "round103",
+        "tests": 16,
+        "exit_code": 0,
+        "seconds": 5.86
+      },
+      {
+        "suite": "round104",
+        "tests": 23,
+        "exit_code": 0,
+        "seconds": 13.94
+      },
+      {
+        "suite": "round105",
+        "tests": 21,
+        "exit_code": 0,
+        "seconds": 46.47
+      }
+    ],
+    "project_total": 108,
+    "round105_test_methods": 21,
+    "generic_font_subcases": 32,
+    "portable_ci_per_os": 46,
+    "private_score_gpu_tests_in_ci": false,
+    "percussion_tab_negative_subcases": 4
+  },
+  "font_manifest": "project-records/clef-fonts.json",
+  "font_downloader": "tools/fetch_clef_fonts.py",
+  "history_seals": [
+    {
+      "round": 99,
+      "files_verified": 566,
+      "mismatches": 0
+    },
+    {
+      "round": 100,
+      "files_verified": 828,
+      "mismatches": 0
+    },
+    {
+      "round": 101,
+      "files_verified": 527,
+      "mismatches": 0
+    },
+    {
+      "round": 102,
+      "files_verified": 729,
+      "mismatches": 0
+    },
+    {
+      "round": 103,
+      "files_verified": 1398,
+      "mismatches": 0
+    },
+    {
+      "round": 104,
+      "files_verified": 739,
+      "mismatches": 0
+    }
+  ],
+  "general_goal_complete": false,
+  "remaining": [
+    "Full piano rhythm and missing heads, including alternate-resolution differences",
+    "Clef/octave/polyphony/cross-page score coverage",
+    "Lyrics/melisma/layout complete coverage",
+    "All older four PDFs and three images acceptance",
+    "Free-cadenza complete accuracy without invented fixed ratio"
+  ]
+}
