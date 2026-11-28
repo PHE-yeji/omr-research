@@ -1,0 +1,5 @@
+import json,sys,cv2,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'round44';sys.path[:0]=[str(OUT),str(ROOT/'rhythm'),str(ROOT/'scripts')]
+from source_counterstem_clock import plan
+load=lambda p:json.loads(Path(p).read_text());run=ROOT/'round43/entrypoint-final';case=run/'baseline/page-03';folder=run/'page-03';candidate=ROOT/'round43/voice-final/entrypoint-cached-page03/source-volta-close/page-03.musicxml';start=time.time();p=plan(case/'source.png',case/'source.musicxml',case/'tokens.json',load(folder/'augmented-segmentation.json'),load(folder/'beam-graph.json')['unit'],candidate);(OUT/'counterstem-plan-v2.json').write_text(json.dumps(p,indent=2));print(json.dumps({'seconds':time.time()-start,'proposals':[{'measure':r['measure'],'changed_pitches':r['changed_pitch_ordinals'],'changed_clock':r['changed_clock_or_value_ordinals'],'source_counts':dict(__import__('collections').Counter(v['role']for v in r['source_rows']))}for r in p['proposals']],'review':p['review']},indent=2))

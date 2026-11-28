@@ -1,0 +1,5 @@
+import hashlib,json,sys,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'round41';sys.path[:0]=[str(OUT),str(ROOT/'rhythm')]
+from source_quantized_clock import plan
+load=lambda p:json.loads(Path(p).read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();frozen=load(ROOT/'round40/stack-final-frozen.json');assert len(frozen)==156 and all(sha(r['path'])==r['sha256']for r in frozen);(OUT/'prior-verification.json').write_text(json.dumps({'previous_goal_turn':'progress','all156_current_hashes_match':True,'general_goal_complete':False},indent=2));run=ROOT/'round40/entrypoint-final';case=run/'baseline/page-03';folder=run/'page-03';start=time.time();r=plan(case/'source.png',case/'source.musicxml',case/'tokens.json',load(folder/'augmented-segmentation.json'),load(folder/'beam-graph.json')['unit']);(OUT/'plan.json').write_text(json.dumps(r,indent=2));print(json.dumps({'seconds':round(time.time()-start,2),'proposals':[{'measure':p['measure'],'changed':p['changed_note_ordinals'],'lengths':p['complete_stream_lengths']}for p in r['proposals']],'review':r['review']},indent=2))

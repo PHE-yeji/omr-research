@@ -1,0 +1,12 @@
+import copy,hashlib,json,subprocess,sys,tempfile,xml.etree.ElementTree as ET
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'round52/wrapper-controls';OUT.mkdir(exist_ok=False);python=sys.executable;runner=ROOT/'run_source_supported.py';pdf=ROOT/'round47/schumann-traumerei-op15no7-noctave.pdf';records=[]
+def run(name,args,expected):
+    p=subprocess.run([python,'-X','utf8',str(runner),*args],capture_output=True,text=True,encoding='utf-8',errors='replace');(OUT/(name+'.log')).write_text(p.stdout+'\n'+p.stderr);assert(p.returncode==0)==expected,(name,p.returncode,p.stderr[-500:]);records.append({'name':name,'passed':True,'exit_code':p.returncode})
+nonempty=OUT/'nonempty';nonempty.mkdir();sentinel=nonempty/'keep.txt';sentinel.write_text('preserve');run('refuse_nonempty_output',['--pdf',str(pdf),'--out',str(nonempty)],False);assert sentinel.read_text()=='preserve'
+wrong=ROOT/'round45/entrypoint-final/baseline';run('refuse_other_pdf_baseline',['--pdf',str(pdf),'--cached-baseline',str(wrong),'--out',str(OUT/'wrong-pdf')],False)
+source=json.loads((ROOT/'round52/actual-complete-schumann/baseline/manifest.json').read_text());bad=OUT/'tampered-baseline';bad.mkdir();source['pages'][0]['source_image_sha256']='0'*64;(bad/'manifest.json').write_text(json.dumps(source,indent=2));run('refuse_tampered_page_hash',['--pdf',str(pdf),'--cached-baseline',str(bad),'--out',str(OUT/'tampered-page-run')],False)
+disabled=json.loads((ROOT/'round52/disabled-lane-schumann/manifest.json').read_text());a=ET.tostring(ET.parse(disabled['candidate']).getroot());b=ET.tostring(ET.parse(ROOT/'round48/assembled-prefix-development.musicxml').getroot());assert a==b;records.append({'name':'disabled_lane_preserves_independent_prefix_only_result','passed':True})
+first=json.loads((ROOT/'round47/first-seal.json').read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();assert sha(first['candidate'])==first['candidate_sha256']and all(sha(p['candidate'])==p['sha256']for p in first['pages']);records.append({'name':'original_whole_work_first_predictions_unchanged','passed':True})
+production=json.loads((ROOT/'round45/stack-final-frozen.json').read_text());assert all(sha(p['path'])==p['sha256']for p in production);records.append({'name':'underlying186_production_model_font_entries_unchanged','passed':True})
+(OUT/'results.json').write_text(json.dumps({'all_passed':True,'passed':len(records),'total':len(records),'records':records},indent=2));print(json.dumps({'passed':len(records),'all_passed':True}))

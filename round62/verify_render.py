@@ -1,0 +1,7 @@
+import json,sys,xml.etree.ElementTree as ET
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];O=R/'round62';sys.path[:0]=[str(R/'experimental'),str(R/'rhythm'),str(R/'scripts')]
+from source_counterstem_export import semantic
+ns={'m':'http://www.music-encoding.org/ns/mei'};root=ET.parse(O/'rendered-satie/display.mei').getroot();endings=root.findall('.//m:ending',ns);ending=[q for q in endings if q.get('n')=='2'];assert len(ending)==1 and ending[0].get('lendsym')=='none';measures=ending[0].findall('.//m:measure',ns);assert [int(q.get('n'))for q in measures]==list(range(40,48));assert measures[-1].get('right')=='dblheavy'
+xml=ET.parse(O/'satie-development-v1.musicxml').getroot();old=ET.parse(R/'round61/new-work-satie/sealed-first-assembled.musicxml').getroot();note=lambda r:[semantic(q)for q in r.findall('part/measure/note')];assert note(xml)==note(old)
+result={'all_passed':True,'second_ending_mei_measures':list(range(40,48)),'open_right_endpoint_mei_lendsym':'none','final_double_bar_retained':True,'all_original_pitched_and_rest_nodes_exactly_equal':True,'source_expression_layout_and_grace_performance_certified':False};(O/'render-verification.json').write_text(json.dumps(result,indent=2));(O/'render-capture.json').write_text(json.dumps({'directory':str(O/'rendered-satie'),'measures':[{'measure':47,'measure_id':measures[-1].get('{http://www.w3.org/XML/1998/namespace}id')}]},indent=2));print(json.dumps(result))

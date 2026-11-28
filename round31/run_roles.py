@@ -1,0 +1,5 @@
+import hashlib,json,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'round31'))
+from physical_roles import plan
+RUN=ROOT/'round29/unseen-op55no2/first-inference';CASE=RUN/'baseline/page-05';FINAL=RUN/'page-05';load=lambda p:json.loads(p.read_text());p=plan(CASE/'source.png',CASE/'source.musicxml',CASE/'tokens.json',load(FINAL/'augmented-segmentation.json'),load(FINAL/'beam-graph.json'),load(FINAL/'source-events.json')['octave_spans'],ROOT/'accidental-cnn/experiment3/model.pt');p['source_candidate_sha256']=hashlib.sha256((ROOT/'round30/entrypoints/op55-on/page-05/source.candidate.musicxml').read_bytes()).hexdigest();(ROOT/'round31/physical-plan.json').write_text(json.dumps(p,indent=2));print(json.dumps({'proposals':[{'measure':g['measure'],'baseline':g['baseline_notes'],'source':g['source_roles'],'unmatched':[r['ordinal']for r in g['unmatched_baseline_roles']],'ratios':[q['ratio']for q in g['groups']if q['ratio']]}for g in p['proposals']],'review':p['review']},indent=2))

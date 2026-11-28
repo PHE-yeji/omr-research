@@ -1,0 +1,10 @@
+import hashlib,json,sys
+from pathlib import Path
+import cv2
+R=Path(__file__).resolve().parents[1];O=R/'round68/scope-controls-v1';O.mkdir(exist_ok=False);sys.path[:0]=[str(R/'round68'),str(R/'experimental'),str(R/'rhythm'),str(R/'scripts')]
+from source_filled_chord_clusters import augment
+load=lambda p:json.loads(Path(p).read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();g=cv2.imread(str(R/'round67/unseen-op48no1/first-inference/baseline/page-05/source.png'),0);seg=load(R/'round67/unseen-op48no1/first-inference/page-05/page-05/augmented-segmentation.json');u=load(R/'round68/page05-rebuild-v2/beam-graph.json')['unit'];before=json.dumps(seg,sort_keys=True);rows=[]
+def check(name,ok):
+ rows.append({'name':name,'passed':bool(ok)});print(rows[-1],flush=True);assert ok,name
+off=augment(g,seg,u,set());check('empty_affected_staffs_preserve_every_head',off['heads']==seg['heads']and not off['filled_chord_cluster_recovery']['accepted'])
+scoped=augment(g,seg,u,{5});audit=scoped['filled_chord_cluster_recovery'];check('only_failed_staff_recovered',bool(audit['accepted'])and all(q['staff_index']==5 for q in audit['accepted']));consumed=[i for q in audit['accepted']for i in q['consumed_proposal_ids']];check('proposals_consumed_at_most_once',len(consumed)==len(set(consumed)));check('all_other_proposals_exactly_preserved',[h for i,h in enumerate(seg['heads'])if i not in consumed]==[h for h in scoped['heads']if h.get('source')!='positive_filled_common_stem_cluster']);check('prior_two_lobe_proposals_have_one_complete_owner',any(q['consumed_proposal_ids']==[171,172]for q in audit['accepted']));check('original_segmentation_unmodified',before==json.dumps(seg,sort_keys=True));check('frozen_guarded277_unchanged',all(sha(q['path'])==q['sha256']for q in load(R/'round68/isolated-lazy-stack-frozen-v1.json')));(O/'results.json').write_text(json.dumps({'all_passed':True,'passed':len(rows),'rows':rows},indent=2));(O/'scoped-audit.json').write_text(json.dumps(audit,indent=2))

@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path(__file__).resolve().parents[1]/'run_source_supported.py';s=p.read_text();old="ap.add_argument('--no-chord-clock',action='store_true');a=ap.parse_args()";assert old in s;s=s.replace(old,"ap.add_argument('--no-chord-clock',action='store_true');ap.add_argument('--no-document-ties',action='store_true');a=ap.parse_args()");old="'source_stem_chord_enabled':not a.no_chord_clock,";assert old in s;s=s.replace(old,"'source_stem_chord_enabled':not a.no_chord_clock,'source_supported_document_ties_enabled':not a.no_document_ties,");p.write_text(s)

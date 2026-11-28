@@ -1,0 +1,3 @@
+import argparse,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];ap=argparse.ArgumentParser();ap.add_argument('--shard',type=int,required=True);args=ap.parse_args();source=(ROOT/'round29/regress_transfer.py').read_text(encoding='utf-8').replace("sys.path.insert(0,str(ROOT/'round29'))","sys.path[:0]=[str(ROOT/'rhythm'),str(ROOT/'scripts')]").replace('from closed_octave_transfer import','from source_closed_octave_transfer import').replace("ROOT/f'round29/regression-{args.shard}'","ROOT/f'round29/production-regression-{args.shard}'");sys.argv=[sys.argv[0],'--shard',str(args.shard),'--parts','2'];exec(compile(source,str(ROOT/'round29/regress_transfer.py'),'exec'))

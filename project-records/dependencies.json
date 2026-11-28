@@ -1,0 +1,41 @@
+{
+  "python": "3.12.10",
+  "packages_in_local_environment": {
+    "numpy": "2.2.6",
+    "Pillow": "11.3.0",
+    "scipy": "1.16.3",
+    "opencv-python": "4.12.0.88",
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "onnxruntime-gpu": "1.24.1",
+    "lxml": "6.0.2",
+    "music21": "10.5.2",
+    "verovio": "6.4.1",
+    "mido": "1.3.3"
+  },
+  "upstreams": [
+    {
+      "name": "copisteria",
+      "url": "https://github.com/KobiMusic/copisteria.git",
+      "commit": "2be4a9d88c15fd6b36fe7c97e0fa816f08804570",
+      "location": "round73/copisteria-source",
+      "integration": "git submodule; weights external"
+    },
+    {
+      "name": "homr",
+      "url": "https://github.com/liebharc/homr.git",
+      "commit": "22d0570165f9e70873010e07cd629a1d204f8dbd",
+      "location": "../homr",
+      "integration": "external clean checkout"
+    },
+    {
+      "name": "audiveris",
+      "url": "https://github.com/Audiveris/audiveris.git",
+      "commit": "7a36078e7ba0c006052c1f661b949cf9b729f505",
+      "integration": "external checkout plus archived patch"
+    }
+  ],
+  "complete_environment_lock": false,
+  "models_in_git": false,
+  "private_score_data_in_git": false
+}

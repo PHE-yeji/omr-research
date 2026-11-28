@@ -1,0 +1,9 @@
+"""Frozen source-only grace proposal scan on prior diverse cached pages."""
+import argparse,hashlib,json,sys,time
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];O=R/'round70';sys.path[:0]=[str(O),str(R/'round69'),str(R/'experimental'),str(R/'rhythm'),str(R/'scripts')]
+from source_missing_grace_numbered import plan
+ap=argparse.ArgumentParser();ap.add_argument('--shard',type=int,required=True);a=ap.parse_args();out=O/f'prior-grace-scan-{a.shard}-v3';out.mkdir(exist_ok=False);load=lambda p:json.loads(Path(p).read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();freeze=load(O/'stack-final-frozen-v3.json');assert all(sha(q['path'])==q['sha256']for q in freeze);paths=[p for p in sorted((R/f'round61/prior-regression-{a.shard}-v1').glob('*.json'))if p.name not in ['progress.json','results.json']];rows=[]
+for path in paths:
+ old=load(path);inputs={k:Path(v)for k,v in old['inference_inputs'].items()};candidate=Path(old['candidate']);before=sha(candidate);t=time.time();p=plan(**inputs,candidate=candidate);(out/path.name).write_text(json.dumps(p,indent=2));record={'case':path.stem,'proposals':[{'measure':q['measure'],'insertions':[i['pitch']for i in q['insertions']]}for q in p['proposals']],'reviews':p['review'],'source_and_candidate_bytes_unchanged':before==sha(candidate)and all(sha(q['path'])==q['sha256']for q in p['source_inputs']),'seconds':round(time.time()-t,3)};assert record['source_and_candidate_bytes_unchanged'];rows.append(record);(out/'progress.json').write_text(json.dumps({'completed':len(rows),'total':len(paths),'rows':rows},indent=2));print(record,flush=True)
+assert all(sha(q['path'])==q['sha256']for q in freeze);(out/'results.json').write_text(json.dumps({'completed':len(rows),'total':len(paths),'rows':rows,'all289_inputs_unchanged':True,'reference_used_for_inference':False,'proposal_scan_not_full_accuracy_certification':True},indent=2))

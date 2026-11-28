@@ -1,0 +1,7 @@
+import argparse,json,sys,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'round56'),str(ROOT/'experimental'),str(ROOT/'rhythm'),str(ROOT/'scripts')]
+from source_body_clock import plan,sha
+ap=argparse.ArgumentParser();ap.add_argument('--shard',type=int,required=True);ap.add_argument('--version',default='v2');a=ap.parse_args();OUT=ROOT/f'round56/prior-regression-{a.shard}-{a.version}';OUT.mkdir(exist_ok=False);records=json.loads((ROOT/'round18/prior-regression-final/results.json').read_text())[a.shard::2];rows=[]
+for record in records:
+    start=time.time();case=Path(record['source_baseline']);beam=Path(record['input_beams']);candidate=Path(record['candidate']);assert sha(candidate)==record['candidate_sha256'];seg=beam.parent/'augmented-segmentation.json';seg=seg if seg.exists()else case/'segmentation.json';result=plan(case/'source.png',case/'source.musicxml',case/'tokens.json',seg,beam,candidate);row={'case':record['case'],'proposals':[(p['measure'],p['missing_ids'])for p in result['proposals']],'reviews':len(result['review']),'seconds':round(time.time()-start,2),'original_candidate_unchanged':sha(candidate)==record['candidate_sha256']};rows.append(row);(OUT/(record['case']+'.json')).write_text(json.dumps(result,indent=2));(OUT/'results.json').write_text(json.dumps({'completed':len(rows),'total':len(records),'rows':rows},indent=2));print(json.dumps(row),flush=True)

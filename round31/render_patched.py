@@ -1,0 +1,4 @@
+import json
+from pathlib import Path
+import verovio
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'round31/rendered';source=ROOT/'round31/publisher-octave-diagnosis/candidate-patched.mei';kit=verovio.toolkit();kit.setOptions({'inputFrom':'mei','pageWidth':2100,'pageHeight':2800,'scale':55,'adjustPageHeight':True,'breaks':'auto'});assert kit.loadFile(str(source));(OUT/'after-patched.svg').write_text(kit.renderToSVG(1),encoding='utf-8');(OUT/'render-provenance.json').write_text(json.dumps({'source_candidate':'round31/op55-development.musicxml','musicxml_importer':'previously built pinned Verovio PR4542 binary','intermediate_mei':str(source),'display_renderer':kit.getVersion(),'renderer_change_does_not_increase_recognition_score':True,'pages':kit.getPageCount()},indent=2));print('Rendered actual candidate through independently verified patched MusicXML import.')

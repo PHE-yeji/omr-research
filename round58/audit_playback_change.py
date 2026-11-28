@@ -1,0 +1,6 @@
+"""Evaluation-only compare actual MIDI before/after, including false coincidences."""
+import ast,json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];tree=ast.parse((ROOT/'round45/audit_midi.py').read_text());scope={};exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n,(ast.Import,ast.ImportFrom))or isinstance(n,ast.FunctionDef)and n.name=='native'],type_ignores=[]),'independent-midi','exec'),scope)
+ref,_,_=scope['native']((ROOT/'round47/evaluation-only-publisher.musicxml').read_text());old,_,_=scope['native']((ROOT/'round57/actual-complete-schumann/candidate.musicxml').read_text());new,_,_=scope['native']((ROOT/'round58/assembled-development-v3.musicxml').read_text());dump=lambda cc:[{'midi':p,'onset':str(t),'duration':str(d),'count':n}for(p,t,d),n in sorted(cc.items())]
+result={'evaluation_only_reference_not_for_inference':True,'old_matches':sum((old&ref).values()),'new_matches':sum((new&ref).values()),'old_correct_events_lost':dump((old&ref)-(new&ref)),'new_correct_events_gained':dump((new&ref)-(old&ref)),'new_wrong_events':sum((new-ref).values()),'old_wrong_events':sum((old-ref).values()),'general_goal_complete':False};(ROOT/'round58/playback-change-audit.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))

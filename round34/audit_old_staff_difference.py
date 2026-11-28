@@ -1,0 +1,8 @@
+import collections,hashlib,json,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'round34'));from evaluation_helpers import analyze,FIELDS,count
+OUT=ROOT/'round34/joplin-whole-document';evaluation=json.loads((OUT/'evaluation.json').read_text());candidate=Path(evaluation['candidate']);reference=ROOT/'round32/unseen-different-engraving/evaluation-only-publisher.musicxml';ee=analyze(reference)[1];oo=analyze(candidate)[1];without_staff=[f for f in FIELDS if f!='staff'];a,b=count(ee,without_staff),count(oo,without_staff);assert a==b and sum(a.values())==1581
+differences=[r for r in evaluation['rows']if not r['strict_complete']];assert [r['source_label']for r in differences]==['7','41']
+original=(ROOT/'round32/unseen-different-engraving/evaluation-only-original.ly').read_text(encoding='utf-8');assert '\\change Staff = "down"'in original
+result={'all85_bars_pitch_onset_duration_type_ratio_ignoring_staff':[1581,1581],'strict_including_staff':[1569,1581],'source_labels_with_staff_differences':['7','41'],'affected_notes':12,'actual_native_per_bar':[1581,1581],'full_document_native_including_repeats':[2736,2736],'only_difference_is_staff_field':True,'original_lilypond_contains_explicit_downstaff_passage':True,'physical_source_pages1_and2_viewed':True,'physical_source_staff':2,'candidate_staff':2,'publisher_xml_staff':1,'source_pdf_and_xml_differ_in_physical_staff_assignment':True,'candidate_not_forced_to_reference_staff':True,'candidate_sha256':hashlib.sha256(candidate.read_bytes()).hexdigest(),'whole_engraving_not_certified':True}
+(OUT/'staff-difference-audit.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))

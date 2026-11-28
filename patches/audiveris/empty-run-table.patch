@@ -1,0 +1,31 @@
+diff --git a/app/src/main/java/org/audiveris/omr/run/RunTable.java b/app/src/main/java/org/audiveris/omr/run/RunTable.java
+index 9e0be1a1d..2d9c69004 100644
+--- a/app/src/main/java/org/audiveris/omr/run/RunTable.java
++++ b/app/src/main/java/org/audiveris/omr/run/RunTable.java
+@@ -141,7 +141,7 @@ public class RunTable
+      * </ul>
+      */
+     @XmlElement(name = "runs")
+-    private final RunSequence[] sequences;
++    private RunSequence[] sequences;
+ 
+     // Transient data
+     //---------------
+@@ -356,6 +356,17 @@ public class RunTable
+     private void afterUnmarshal (Unmarshaller m,
+                                  Object parent)
+     {
++        // JAXB leaves an array null when its XML contains no <runs> elements.
++        // A zero-width vertical (or zero-height horizontal) table legitimately
++        // has no sequences, so restore the constructor's empty array.
++        if (sequences == null) {
++            if ((orientation == null) || ((orientation.isVertical() ? width : height) != 0)) {
++                throw new IllegalStateException("Missing runs in a nonempty run table");
++            }
++
++            sequences = new RunSequence[0];
++        }
++
+         afterMarshal(null);
+     }
+ 

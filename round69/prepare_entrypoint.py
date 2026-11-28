@@ -1,0 +1,14 @@
+"""Add source ledger pitch after retained chords in an isolated whole-PDF CLI."""
+import hashlib,json
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];O=R/'round69';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();old=json.loads((R/'round68/assembly-stack-frozen-v1.json').read_text());assert len(old)==279 and all(sha(q['path'])==q['sha256']for q in old);target=O/'run_source_supported.py';assert not target.exists();s=(R/'round68/run_source_supported_lazy.py').read_text()
+def replace(a,b):
+ global s
+ assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+replace("sys.path[:0]=[str(ROOT/'experimental'),","sys.path[:0]=[str(ROOT/'round69'),str(ROOT/'experimental'),")
+replace('from source_verified_tie_order import plan as tie_order_plan,apply as tie_order_apply','from source_verified_tie_order import plan as tie_order_plan,apply as tie_order_apply\nfrom source_ordinary_ledger_pitch import plan as ledger_plan,apply as ledger_apply')
+replace("ap.add_argument('--cached-masks',type=Path);a=ap.parse_args()","ap.add_argument('--cached-masks',type=Path);ap.add_argument('--no-ledger-pitch',action='store_true');a=ap.parse_args()")
+replace("    files={Path(r['path'])for r in previous}","    files={Path(r['path'])for r in load(ROOT/'round68/assembly-stack-frozen-v1.json')}|{ROOT/'round69/source_complete_ledger_columns.py',ROOT/'round69/source_ordinary_ledger_pitch.py'}|{Path(r['path'])for r in previous}")
+replace("'filled_cluster_guard_recovery_enabled':not a.no_filled_chord_recovery,","'source_ordinary_ledger_pitch_enabled':not a.no_ledger_pitch,'source_ordinary_ledger_pitch_experimental':True,'filled_cluster_guard_recovery_enabled':not a.no_filled_chord_recovery,")
+replace("        row.update(page=page,candidate_sha256=sha(candidate));", "        if not a.no_ledger_pitch:\n            ledger=ledger_plan(case/'source.png',case/'source.musicxml',case/'tokens.json',stage/'augmented-segmentation.json',stage/'beam-graph.json',candidate);(folder/'ordinary-ledger-plan.json').write_text(json.dumps(ledger,indent=2));target=folder/'ordinary-ledger.musicxml';audit=ledger_apply(ledger,candidate,target);validator.assertValid(etree.parse(str(target)));(folder/'ordinary-ledger-audit.json').write_text(json.dumps(audit,indent=2));row.update(candidate_before_ordinary_ledger=str(candidate),candidate=str(target),source_ordinary_ledger_changes=audit['changes']);candidate=target\n        row.update(page=page,candidate_sha256=sha(candidate));")
+compile(s,str(target),'exec');target.write_text(s);freeze=old+[{'path':str(p),'sha256':sha(p)}for p in [O/'source_complete_ledger_columns.py',O/'source_ordinary_ledger_pitch.py',target]];assert len(freeze)==282 and len({q['path']for q in freeze})==282;(O/'stack-frozen-v1.json').write_text(json.dumps(freeze,indent=2));print('Isolated whole-PDF ledger entrypoint prepared;282 inputs frozen')

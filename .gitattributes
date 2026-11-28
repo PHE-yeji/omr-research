@@ -1,0 +1,8 @@
+# Keep sealed historical source bytes unchanged; new text files use LF.
+* -text
+/.github/** text eol=lf
+/tools/** text eol=lf
+/project-records/** text eol=lf
+/AGENTS.md text eol=lf
+/GIT_WORKFLOW.md text eol=lf
+/THIRD_PARTY.md text eol=lf

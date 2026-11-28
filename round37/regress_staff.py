@@ -1,0 +1,6 @@
+import argparse,json,sys,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'round37'));from source_physical_staff import plan
+ap=argparse.ArgumentParser();ap.add_argument('--shard',type=int,required=True);ap.add_argument('--out');a=ap.parse_args();OUT=ROOT/(a.out or f'round37/regression-{a.shard}');OUT.mkdir(exist_ok=True);records=json.loads((ROOT/'round18/prior-regression-final/results.json').read_text())[a.shard::2];rows=[]
+for record in records:
+    started=time.time();case=Path(record['source_baseline']);seg=json.loads((case/'segmentation.json').read_text());unit=json.loads(Path(record['input_beams']).read_text())['unit'];result=plan(case/'source.png',case/'source.musicxml',case/'tokens.json',seg,unit);row={'case':record['case'],'proposals':len(result['proposals']),'proposed_notes':[{'measure':p['measure'],'ordinal':p['ordinal'],'old':p['old_staff'],'new':p['new_staff']}for p in result['proposals']],'reviews':len(result['review']),'seconds':round(time.time()-started,2)};rows.append(row);(OUT/(record['case']+'.json')).write_text(json.dumps(result,indent=2));(OUT/'results.json').write_text(json.dumps({'completed':len(rows),'total':len(records),'rows':rows},indent=2));print(json.dumps(row),flush=True)

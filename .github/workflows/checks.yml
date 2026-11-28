@@ -1,0 +1,24 @@
+name: Source and portable tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check source and publication boundaries
+        run: python tools/check_repository.py
+      - name: Test fresh stage sequencing
+        run: python -m unittest discover -s round98 -p test_fresh_stages.py -v
+      - name: Test experimental resolution workflow
+        run: python -m unittest discover -s round102 -p "test_*.py" -v

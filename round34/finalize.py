@@ -1,0 +1,54 @@
+import ast,hashlib,html,json,re,shutil
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'round34';UN=OUT/'unseen-new-work';load=lambda p:json.loads(Path(p).read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+frozen=load(UN/'frozen-before-acquisition.json');assert len(frozen)==141 and all(sha(r['path'])==r['sha256']for r in frozen)
+seal=load(UN/'all-pages-first-inference-seal.json');assert len(seal['pages'])==4 and all(sha(r['candidate'])==r['candidate_sha256']for r in seal['pages']);intake=load(UN/'reference-intake.json');assert seal['sealed_utc']<intake['acquisition_started_utc']
+selection=load(UN/'selection.json');expansion=load(UN/'supplemental-full-document-plan.json');assert selection['selected_utc']<load(UN/'source.json')['acquired_utc']and expansion['recorded_utc']<intake['acquisition_started_utc']
+controls=load(OUT/'production-controls/results.json');reg=load(OUT/'production-regression/results.json');assert controls['all_passed']and controls['passed']==29 and reg['old_pages_unchanged']==33 and reg['remaining_boundary_reviews']==0
+ev=load(UN/'first-document-evaluation.json');primary=ev['primary_pre_pdf_selected_final_page'];full=ev['whole_document'];assert full['strict']['matches']==1029 and full['strict']['expected']==1103 and full['strict']['observed']==1104 and full['native_per_bar']['matches']==1030
+old=load(OUT/'joplin-whole-document/evaluation.json');staff=load(OUT/'joplin-whole-document/staff-difference-audit.json');assert old['native_whole_document']['full_equal']and old['native_whole_document']['matches']==2736 and old['strict']['matches']==1569 and staff['all85_bars_pitch_onset_duration_type_ratio_ignoring_staff']==[1581,1581]
+prototype=load(ROOT/'round35/volta-plan.json');volta=load(ROOT/'round35/volta-development-evaluation.json');vcontrols=load(ROOT/'round35/controls/results.json');vreg=[load(ROOT/f'round35/regression/results-{i}.json')for i in [0,1]];assert vcontrols['all_passed']and vcontrols['passed']==10 and sum(r['completed']for r in vreg)==33 and all(not row['proposals']for r in vreg for row in r['rows']);assert volta['all_note_rest_events_unchanged']and volta['native_whole_document']['observed']==1383
+files=sorted((ROOT/'rhythm').glob('*.py'))+sorted((ROOT/'scripts').glob('*.py'))+[ROOT/'run_free_cadenza.py',ROOT/'accidental-cnn/glyph_reader.py',ROOT/'accidental-cnn/experiment3/model.pt'];assert len(files)==80
+(OUT/'production-frozen.json').write_text(json.dumps([{'path':str(p),'sha256':sha(p)}for p in files],indent=2))
+for p in files:
+    if p.suffix=='.py':
+        target=OUT/'code-production'/p.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,target)
+func=lambda p:{n.name:ast.dump(n,include_attributes=False)for n in ast.parse(Path(p).read_text(encoding='utf-8')).body if isinstance(n,ast.FunctionDef)};assert func(ROOT/'scripts/homr_xml_boundaries.py')==func(OUT/'header_boundaries.py')
+result={'round':34,'date':'2026-11-12','production_files':80,'current_inference_stack_files':141,'all_frozen_stack_and_sealed_pages_unchanged':True,'initial_header_fix_integrated_under_existing_default_off_option':True,'production_controls':[29,29],'old_pages_unchanged':[33,33],'joplin_full_pdf_export_replay_pages':4,'joplin_previous_boundary_reviews_now':0,'joplin_all85bars':{'strict_including_staff':old['strict'],'pitch_onset_duration_type_ratio_ignoring_staff':[1581,1581],'independent_per_bar':old['native_per_bar'],'actual_whole_native_including_repeats':{k:v for k,v in old['native_whole_document'].items()if k not in ['missing','extra']},'twelve_staff_fields_source_pdf_vs_reference_differ':True,'post_reference_development_not_unseen':True},'new_unseen_work':ev['work'],'new_final_page_pre_pdf_rule':{'strict':primary['strict'],'independent_native':{k:v for k,v in primary['native_whole_document'].items()if k not in ['missing','extra']},'one_wrong_staff_field_is_not_type_or_duration_error':True},'supplemental_entire_new_four_page_document':{'scope_chosen_after_pdf_but_before_reference':True,'all50bars_included':True,'strict':full['strict'],'independent_per_bar':full['native_per_bar'],'actual_whole_native':{k:v for k,v in full['native_whole_document'].items()if k not in ['missing','extra']}},'experimental_next_round35':{'integrated_into_production':False,'source_supported_volta_discontinue_restored':True,'all_note_rest_events_unchanged':True,'controls':[10,10],'old33_source_detections_zero_proposals':True,'strict_still':volta['strict'],'whole_native':{k:v for k,v in volta['native_whole_document'].items()if k not in ['missing','extra']},'entire_playback_not_fixed':True},'general_goal_complete':False,'remaining':'complete source proof for alternating cross-staff straight arpeggio clocks, missing/duplicate heads and pitch slots; physical staff reassignment; all expressions and additional genuinely prospective validation'}
+(OUT/'final-verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+summary={'round':34,'date':'2026-11-12','general_goal_complete':False,'verification':result,'previous_summary':'evaluation-summary-round33.json','latest_first_test':'round34/unseen-new-work/first-document-evaluation.json','next_experiment':'round35/volta-development-evaluation.json','report':'report-round34.html'}
+for name in ['evaluation-summary.json','evaluation-summary-round34.json']:(ROOT/name).write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
+rows=''.join('<tr>'+''.join('<td>'+html.escape(str(v))+'</td>'for v in [r['source_label'],r['expected'],r['observed'],r['strict_matches'],r.get('native',{}).get('matches'),'通过'if r['strict_complete']and r.get('native',{}).get('complete')else'未全对'])+'</tr>'for r in full['rows'])
+report='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>整首跨谱实测：发现新的跨谱表时序失败</title><style>body{max-width:1100px;margin:36px auto;padding:0 24px;font:17px/1.7 system-ui;color:#20323f}aside{background:#fff2dc;border-left:5px solid #ae6a0a;padding:16px}.pass{background:#eaf6ee;padding:16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d5dee6;padding:7px}img{max-width:100%}a{color:#165b9d}h1{font-size:30px}h2{font-size:23px}.muted{color:#536372}</style>
+<h1>整首跨谱验证：新谱仍暴露跨谱表时序问题</h1><p class="muted">2026-11-12 · 第34轮正式检查点，另保留第35轮未接入实验</p>
+<aside><b>通用无错目标未完成。</b>门德尔松Op.19 No.1在版本冻结后的首次测试，整份4页50小节严格字段1029/1103、输出1104音、41/50小节全对；逐小节独立实响1030/1103、42/50小节全对。包含反复的整首实响为321匹配/1104输出/1382参考。不能把末页播放正确当作整首通过。</aside>
+<h2>这次怎样选谱与封存</h2><p>修复旧谱页首空上下文后，141项代码、模型、字体和入口在搜索具体新作前冻结。新选门德尔松《无词歌》Op.19 No.1，预先锁定完整最后一页。取得PDF后发现末页只有两个收尾小节，所以保留主测试，同时在取得任何参考前明确扩大到整份4页，全部50小节都纳入；扩大范围发生在看到PDF以后，不冒称整首范围是下载前预选。</p>
+<p>四页识别和所有可选步骤实际完成，逐页候选SHA封存，随后未读取参考地拼接完整候选，最后才下载MusicXML评价。拼接不改音符、休止或时值，只建立全局小节编号。全部141项保持，四页首次结果原样保留。预训练是否接触过该曲未知。</p>
+<h2>主测试与整首补充测试</h2><table><tr><th>口径</th><th>首次结果</th><th>限制</th></tr><tr><td>预选末页49–50，含谱表字段</td><td>25/26，1/2小节全对</td><td>第49小节一个B2写到上谱表；不是时值类型差异</td></tr><tr><td>末页独立实响</td><td>26/26，2/2小节一致</td><td>播放对不代表物理谱表对</td></tr><tr><td>整首严格音符字段</td><td>1029/1103，输出1104，41/50完整小节</td><td>包含音高、谱表、起音、时值、type和连音比例</td></tr><tr><td>整首逐小节独立实响</td><td>1030/1103，输出1104，42/50完整小节</td><td>分小节避免累积时序偏移掩盖局部原因</td></tr><tr><td>整首实际时序与反复</td><td>321匹配/1104输出/1382参考</td><td>第二结尾漏结束标记，跨谱表等待错误还造成累积偏移</td></tr></table>
+<img src="round34/unseen-new-work/source-page1.png" alt="门德尔松原谱第一页，第二结尾与跨谱表分解和弦可见"><p>主要失败在第12、13、15、16、19、42、43、44、49小节。忽略时序与谱表的分小节音高库存也只有1098/1103匹配，说明问题不止播放排序：还有漏音、额外音及错误变音。所有差异逐项保留。</p>
+<h2>50个小节全部列出</h2><table><tr><th>原谱小节</th><th>参考音符</th><th>输出</th><th>严格匹配</th><th>独立实响匹配</th><th>状态</th></tr>'''+rows+'''</table>
+<h2>旧问题已扩展验证到整首《枫叶拉格》</h2><p class="pass">上一轮第二页的剩余待复核项已解决：只在完整页首上下文、已知homr起始反复边界和后续真实音符共同成立时，合并无音符页首容器；不在任意空小节移动拍号或分辨率。29/29生产保护、33旧页字节保持，4个完整入口的导出回放仅第二页头部改变，边界待复核项降到0。</p>
+<p>现在把四页拼接后整首85个书写小节一起比较：音高/起音/时值/type/ratio忽略谱表为1581/1581，独立逐小节1581/1581，包含反复的整首2736/2736且无多余事件。严格包含谱表为1569/1581、83/85小节；第7和41小节12音在原PDF与LilyPond明确印在下谱表，候选也是下谱表，而参考XML标上谱表。保留这个来源差异，不强改候选。整首表达和全部版面尚未认证；这是已参与开发作品的成绩，不是新的盲测成功。</p>
+<h2>第35轮实验：只恢复源图可证的第二结尾</h2><img src="round34/volta2-source-crop.png" alt="实际源图的第二结尾数字2、左钩和开放右端横线"><p>原图有完整括号，但模型没有输出voltaDiscontinue。实验要求实际数字、左钩、连续横线、跨两行的真实小节线端点、同一系统后续音乐和精确音符来源映射全部成立，才添加结束标记。最初斜体字库未过门限的失败保留；加入通用Times正文字库后匹配数字2，不降低识别阈值。</p>
+<p>10/10反证通过，擦除横线、数字、左钩、端点小节线或后续小节线均不采纳；输入SHA变化或来源映射冲突也拒绝。33旧源图均零新proposal。实验只改一个边界，全部音符/休止事件保持，首次封存文件不改。</p>
+<aside><b>此实验未接入正式流程，也未解决整首播放。</b>它恢复反复后，实际输出1383事件，对照1382；但精确时间匹配仅294，而原首次为321，原有声部时间偏移会在反复中继续累积。严格音符仍1029/1103。不能把“事件总数接近”当成节奏正确。下一步应处理完整跨谱表直连分解和弦声部，不能只补边界后宣布解决。</aside>
+<h2>结果与复跑文件</h2><p><a href="round34/unseen-new-work/assembled-first-candidate.musicxml">新谱首次整首MusicXML（含已知错误）</a> · <a href="round34/unseen-new-work/first-document-evaluation.json">首次逐音/逐小节/整首评价</a> · <a href="round34/joplin-whole-document/assembled-candidate.musicxml">枫叶拉格整首开发MusicXML</a> · <a href="round34/joplin-whole-document/evaluation.json">旧谱整首验证</a> · <a href="round34/joplin-whole-document/staff-difference-audit.json">谱表来源差异</a> · <a href="round34/final-verification.json">最终检查点</a> · <a href="round34/REPRODUCE.md">复跑</a> · <a href="round34/HANDOFF-FINAL.md">交接</a> · <a href="round35/volta-development-evaluation.json">未接入的结尾实验</a></p>
+<p>源谱与许可：<a href="round34/unseen-new-work/source.json">门德尔松Noctave / hmscomp / PDMX，CC BY4.0</a>；<a href="round34/unseen-new-work/reference-intake.json">评价参考取得时间</a>。原《枫叶拉格》Scott Joplin / Chris Sawer / Mutopia Project，公有领域排版，评价MusicXML为Noctave CC BY4.0。所有首次失败、未过字库门限和中间导出保留。</p></html>'''
+assert all((ROOT/p).exists()for p in re.findall(r'(?:href|src)="([^"]+)"',report)if not p.startswith(('http','#')))
+for name in ['report.html','report-round34.html']:(ROOT/name).write_text(report,encoding='utf-8')
+header='''## 当前检查点：第34轮整首新谱首次失败（2026-11-12）
+
+通用目标未完成。页首空上下文修复已接入默认关闭的 `--xml-boundaries`，29/29生产保护、33旧页保持；旧Joplin整首85小节音高/时序忽略谱表1581/1581，逐小节实响1581/1581，含反复整首2736/2736。严格含谱表1569/1581，12音是原PDF下谱表/参考XML上谱表差异，候选按源图保留。
+
+随后141项在选作前冻结，首次推理门德尔松Op19No1全部4页，封存后才获取参考。下载前预选末页仅2小节：严格25/26、实响26/26，一音谱表错误。见PDF后、参考前增加整首补充范围，全50小节全部评价：严格1029/1103、输出1104、41/50小节全对；逐小节实响1030/1103、42/50；含反复整首321匹配/1104输出/1382参考。首次文件不改，扩大范围时间如实记录。
+
+第35轮源图第二结尾实验未接入生产：10/10反证、33旧图零proposal，只有一边界变化且音符不变；恢复反复后输出1383/参考1382，但精确实响仅294，时序仍失败。当前仍以第34轮80生产文件/141栈冻结为准，不宣称新谱或通用目标通过。
+
+[报告](report-round34.html)、[首次整首评价](round34/unseen-new-work/first-document-evaluation.json)、[检查点](round34/final-verification.json)、[复跑](round34/REPRODUCE.md)、[交接](round34/HANDOFF-FINAL.md)。
+
+以下保留历史，以本段为当前。
+
+---
+
+'''
+p=ROOT/'README.md';text=p.read_text(encoding='utf-8');assert not text.startswith('## 当前检查点：第34轮');p.write_text(header+text,encoding='utf-8');print(json.dumps({k:v for k,v in result.items()if k in ['round','production_files','current_inference_stack_files','production_controls','old_pages_unchanged','general_goal_complete']},indent=2))

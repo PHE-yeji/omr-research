@@ -1,0 +1,9 @@
+import json,sys,xml.etree.ElementTree as ET
+from pathlib import Path
+import cv2
+ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'round57'),str(ROOT/'experimental'),str(ROOT/'rhythm'),str(ROOT/'scripts')]
+from source_body_inventory_v3 import read as inventory
+from source_staff_grid_prefix import extend
+from source_temporal_notes import read
+from score_mapping import align
+m=json.loads((ROOT/'round56/actual-complete-schumann/manifest.json').read_text());row=m['pages'][0];case=Path(row['case']);stage=Path(row['candidate_before_complete_lane']).parent;g=cv2.imread(str(case/'source.png'),0);seg,_=extend(g,json.loads((stage/'augmented-segmentation.json').read_text()));u=json.loads((stage/'beam-graph.json').read_text())['unit'];tokens=json.loads((case/'tokens.json').read_text());source=inventory(g,seg,tokens,u);c=next(c for c in source['candidates']if c['source_nonhead_exclusions']);base,reject=align(ET.parse(case/'source.musicxml').getroot(),tokens);current=read(ET.parse(row['candidate_before_body_clock']).getroot());out={'source':c,'current':[{k:v for k,v in n.items()if k!='node'}|{'xml':ET.tostring(n['node']).decode()}for n in current if n['measure']==18],'baseline':[{k:v for k,v in n.items()if k!='node'}|{'xml':ET.tostring(n['node']).decode()}for n in base if n['measure']==18]};(ROOT/'round57/bar18-diagnosis.json').write_text(json.dumps(out,indent=2));print(json.dumps({'current':out['current'],'source_rows':[(r['id'],r['step'],r['octave'],r['value']['type'],r['head']['center'])for r in c['rows']],'source_issues':c['issues']},indent=2));x1,x2=[b['x']for b in c['barlines']];yy=[v[1]for i in c['staff_indices']for p in seg['staffs'][i]['points']for v in p['source_lines']];cv2.imwrite(str(ROOT/'round57/bar18-source.png'),g[round(min(yy)-3*u):round(max(yy)+3*u),round(x1-u):round(x2+u)])

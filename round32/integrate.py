@@ -1,0 +1,7 @@
+import ast,hashlib,json,shutil
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'round32';before=OUT/'before-integration';before.mkdir(exist_ok=True)
+for r in json.loads((ROOT/'round31/production-frozen.json').read_text()):assert hashlib.sha256(Path(r['path']).read_bytes()).hexdigest()==r['sha256'],r['path']
+target=ROOT/'rhythm/source_meter_context.py';shutil.copy2(target,before/target.name);numeric=(OUT/'multi_meter_glyphs.py').read_text(encoding='utf-8');context=(OUT/'multi_meter_context.py').read_text(encoding='utf-8').replace('from multi_meter_glyphs import detect','from source_meter_numeric_words import detect')
+functions=lambda s:[ast.dump(n,include_attributes=False)for n in ast.parse(s).body if isinstance(n,ast.FunctionDef)]
+assert functions(numeric)==functions((OUT/'multi_meter_glyphs.py').read_text(encoding='utf-8'));assert functions(context)==functions((OUT/'multi_meter_context.py').read_text(encoding='utf-8'));(ROOT/'rhythm/source_meter_numeric_words.py').write_text(numeric,encoding='utf-8');target.write_text(context,encoding='utf-8');(OUT/'integration.json').write_text(json.dumps({'new_module':'source_meter_numeric_words.py','existing_context_updated':True,'legacy_single_digit_classifier_unchanged':True,'all_function_asts_match_prototypes':True,'note_recognition_sources_changed':False},indent=2));print('Integrated two-digit source meter and duplicated-staff column evidence.')

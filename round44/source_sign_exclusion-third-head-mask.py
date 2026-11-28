@@ -1,0 +1,50 @@
+"""Exclude every supported accidental placement using actual missing source ink.
+
+This is a conservative finite glyph/position test, not absence of a detector
+hit. Other source ink is never erased. Ties, carries, keys are caller guards.
+"""
+import functools
+from pathlib import Path
+import cv2,numpy as np
+from PIL import Image,ImageDraw,ImageFont
+from octave_lines import staff_lines
+from source_mixed_lobes import fit as head_fit,templates as head_templates
+ROOT=Path(__file__).resolve().parents[1]
+CODES={'flat':0xe260,'natural':0xe261,'sharp':0xe262,'double_sharp':0xe263,'double_flat':0xe264}
+@functools.lru_cache(maxsize=24)
+def templates(unit):
+    rows=[]
+    for fontname in ['Bravura.otf','Leland.otf']:
+        for scale in [.8,.85,.9,.95,1,1.05,1.1,1.15,1.2]:
+            font=ImageFont.truetype(str(ROOT/'accidental-cnn/fonts'/fontname),round(4*unit*scale))
+            for kind,code in CODES.items():
+                box=font.getbbox(chr(code),anchor='ls');im=Image.new('L',(180,200),255);ImageDraw.Draw(im).text((30-box[0],40-box[1]),chr(code),font=font,fill=0,anchor='ls');a=np.asarray(im)<140;yy,xx=np.where(a);ink=a[yy.min():yy.max()+1,xx.min():xx.max()+1].astype('float32');rows.append({'kind':kind,'font':fontname,'scale':scale,'ink':ink,'top_from_origin':box[1]+int(yy.min())-40})
+    return rows
+
+def read(gray,head,staff,unit,left_boundary):
+    hx,hy=head['center'];bank=templates(round(unit,1));maxw=max(r['ink'].shape[1]for r in bank);maxh=max(r['ink'].shape[0]for r in bank)
+    xa=max(0,round(hx-2.5*unit-maxw-2),round(left_boundary+.15*unit));xb=min(gray.shape[1],round(hx-.2*unit)+1);ya=max(0,round(hy-maxh-1));yb=min(gray.shape[0],round(hy+maxh+1));actual=(gray[ya:yb,xa:xb]<140).astype('float32');valid=np.ones_like(actual)
+    for col in range(valid.shape[1]):
+        for sy in staff_lines(staff,xa+col):
+            lo=max(0,round(sy-.12*unit)-ya);hi=min(valid.shape[0],round(sy+.12*unit)+1-ya)
+            if hi>lo:valid[lo:hi,col]=0
+    fits=[r for r in head_fit(gray,head,staff,unit)if r['accepted']and r['kind']=='filled'and np.hypot(*(np.array(r['center'])-head['center']))<.35*unit]
+    if len(fits)!=1:return None
+    hf=fits[0];hm=next(r['ink']for r in head_templates(round(unit,1))if r['font']==hf['font']and r['kind']=='filled');hhy,hhx=hm.shape;hleft=hf['center'][0]-hhx//2;htop=hf['center'][1]-hhy//2
+    for py,px in zip(*np.where(hm)):
+        yy,xx=htop+int(py)-ya,hleft+int(px)-xa
+        if 0<=yy<valid.shape[0]and 0<=xx<valid.shape[1]:valid[yy,xx]=0
+    actual*=valid;ranks={};tested=0
+    for row in bank:
+        t=row['ink'];h,w=t.shape
+        if h>actual.shape[0]or w>actual.shape[1]:continue
+        match=cv2.matchTemplate(actual,t,cv2.TM_CCORR);mass=cv2.matchTemplate(valid,t,cv2.TM_CCORR);support=match/np.maximum(1,mass)
+        xlo=max(0,round(hx-2.5*unit-w)-xa);xhi=min(support.shape[1],round(hx-.2*unit-w)-xa+1);ylo=max(0,round(hy+row['top_from_origin']-.4*unit)-ya);yhi=min(support.shape[0],round(hy+row['top_from_origin']+.4*unit)-ya+1)
+        if xlo>=xhi or ylo>=yhi:continue
+        crop=support[ylo:yhi,xlo:xhi].copy();m=mass[ylo:yhi,xlo:xhi];crop[m<max(15,.2*t.sum())]=1
+        _,best,_,loc=cv2.minMaxLoc(crop);px=loc[0]+xlo;py=loc[1]+ylo;tested+=crop.size
+        r={k:v for k,v in row.items()if k!='ink'};r.update(maximum_source_support=float(best),source_box=[xa+px,ya+py,w,h],source_expected_ink_pixels=float(mass[py,px]),source_matched_ink_pixels=float(match[py,px]))
+        if row['kind']not in ranks or best>ranks[row['kind']]['maximum_source_support']:ranks[row['kind']]=r
+    if set(ranks)!=set(CODES):return None
+    worst=max(ranks.values(),key=lambda r:r['maximum_source_support'])
+    return {'accepted':worst['maximum_source_support']<.4,'largest_supported_glyph_ink_fraction':worst['maximum_source_support'],'classes':list(CODES),'all_competing_classes_at_all_scales':True,'fonts':['Bravura.otf','Leland.otf'],'scale_range':[.8,1.2],'maximum_pitch_baseline_error_spaces':.4,'head_gap_range_spaces':[.2,2.5],'tested_integer_pixel_placements':tested,'source_box':[xa,ya,xb-xa,yb-ya],'per_class_worst':list(ranks.values()),'actual_white_pixels_exclude_complete_supported_glyph':True,'complete_head_fit':hf,'source_ink_not_erased':True,'expected_new_sign_ink_excludes_independently_fitted_head_footprint':True,'reference_used':False}

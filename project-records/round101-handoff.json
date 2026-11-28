@@ -1,0 +1,32 @@
+{
+  "status": "Source-confirmed CJK/dynamics conflict fix implemented and verified; full recognition goal remains active",
+  "date": "2026-11-29",
+  "entry_point": "round101/recognize_page.py --image INPUT.png --out NEW_DIRECTORY",
+  "cohort": "round101/cohort38-v2/results.json",
+  "verification": "round101/verification-v1/results.json",
+  "tests": {
+    "current": 8,
+    "round99": 18,
+    "round98": 19,
+    "total": 45
+  },
+  "removed_false_dynamics": 197,
+  "new_pdf_false_dynamics_removed": 35,
+  "other_xml_exact": true,
+  "visual_source_crops_reviewed": 197,
+  "fresh_original_page2": "round101/fresh-verification-v1.json",
+  "report": "round101\\report.html",
+  "old_seals_unchanged": [
+    99,
+    100
+  ],
+  "remaining": [
+    "Missing triplet heads in manjianghong-c m13,27,31; rhythm and ties",
+    "Extra G2 initial context in piano lower staff m18,19",
+    "Full existing four PDF notes/rhythm/lyrics/melisma/cross-page validation",
+    "Three images full validation",
+    "Chopin free cadenza51/51 full goal"
+  ],
+  "general_goal_complete": false,
+  "background_tasks": []
+}

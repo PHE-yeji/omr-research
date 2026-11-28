@@ -1,0 +1,7 @@
+"""Keep the locked small final page; add ALL pages without selecting successes."""
+import datetime,hashlib,json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'round34/unseen-new-work';source=json.loads((OUT/'source.json').read_text());assert not source['reference_acquired'];assert not(OUT/'reference-intake.json').exists();assert not(OUT/'supplemental-full-document-plan.json').exists()
+frozen=json.loads((OUT/'frozen-before-acquisition.json').read_text());assert all(hashlib.sha256(Path(r['path']).read_bytes()).hexdigest()==r['sha256']for r in frozen)
+plan={'recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'primary_pre_pdf_page_rule_unchanged':True,'primary_page':source['selected_page'],'primary_page_visually_contains_only_two_printed_bars':True,'supplemental_scope':'ALL four original PDF pages, all written bars and all pitched notes, including failures; compare full-document actual playback after explicit page-context assembly','scope_expanded_after_source_pdf_visual_inspection':True,'scope_expanded_before_reference_acquisition':True,'all_source_notes_not_manually_transcribed_before_inference':True,'not_claimed_pre_pdf_preselection_for_supplement':True,'no_selection_of_successful_pages_or_bars':True,'inference_stack_unchanged':True,'success_not_assumed':True}
+(OUT/'supplemental-full-document-plan.json').write_text(json.dumps(plan,indent=2));print(json.dumps(plan,indent=2))

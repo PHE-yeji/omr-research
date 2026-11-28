@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-29",
+  "kind": "fresh local baseline checks, not new image inference",
+  "local_test_suites": [
+    {
+      "suite": "round98",
+      "exit_code": 0,
+      "elapsed_seconds": 21.41
+    },
+    {
+      "suite": "round99",
+      "exit_code": 0,
+      "elapsed_seconds": 35.24
+    },
+    {
+      "suite": "round101",
+      "exit_code": 0,
+      "elapsed_seconds": 7.53
+    },
+    {
+      "suite": "round102",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2
+    }
+  ],
+  "test_counts": {
+    "round98": 19,
+    "round99": 18,
+    "round101": 8,
+    "round102": 3,
+    "total": 48
+  },
+  "sealed_history_checks": [
+    {
+      "round": 99,
+      "files": 566,
+      "mismatches": []
+    },
+    {
+      "round": 100,
+      "files": 828,
+      "mismatches": []
+    },
+    {
+      "round": 101,
+      "files": 527,
+      "mismatches": []
+    },
+    {
+      "round": 102,
+      "files": 729,
+      "mismatches": []
+    }
+  ],
+  "portable_ci_tests": 4,
+  "whole_score_accuracy_verified": false,
+  "excluded_legacy_source": [
+    {
+      "path": "round69/run_development.py",
+      "reason": "Existing null bytes; original retained locally and not modified."
+    }
+  ],
+  "source_files_captured": 2189,
+  "source_bytes": 9969817,
+  "audiveris_empty_table_tests": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "record": "patches/audiveris/validation.json",
+    "patch_matches_existing_worktree": true
+  }
+}

@@ -1,0 +1,4 @@
+import json,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'round32'));from multi_meter_context import run,validate_sources
+base=ROOT/'round32/full-before-meter-fix';m=json.loads((base/'manifest.json').read_text());pages=[{'page':int(Path(p['case']).name.split('-')[-1]),'case':p['case'],'candidate':p['candidate']}for p in m['pages']];assert len(pages)==5;check=validate_sources(pages);(ROOT/'round32/context-pages.json').write_text(json.dumps(pages,indent=2));p=run(pages,ROOT/'round32/context-prototype-final');(ROOT/'round32/context-input-verification.json').write_text(json.dumps(check,indent=2));print(json.dumps([{'page':r['page'],'context':None if r['context']is None else[r['context']['numerator'],r['context']['denominator']],'changes':r['changes'],'review':r['review'],'token_matches':r['model_time_token_matches']}for r in p['pages']],indent=2))

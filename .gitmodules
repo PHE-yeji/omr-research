@@ -1,0 +1,3 @@
+[submodule "round73/copisteria-source"]
+	path = round73/copisteria-source
+	url = https://github.com/KobiMusic/copisteria.git

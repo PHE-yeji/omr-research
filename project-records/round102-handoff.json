@@ -1,0 +1,64 @@
+{
+  "status": "Implemented source-confirmed lyrics/dynamics repair in Round101 and verified alternate-scale vocal recovery in Round102; whole goal still active",
+  "stable_entry": "round101/recognize_page.py --image INPUT.png --out NEW_DIRECTORY",
+  "experimental_entry": "round102/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_DIRECTORY",
+  "stable_report": "round101/report.html",
+  "experimental_report": "round102/report.html",
+  "round101": {
+    "cohort_inputs": 38,
+    "removed_false_dynamics": 197,
+    "other_xml_exact": true,
+    "fresh_image_reproduced": true,
+    "tests": 45,
+    "sealed": true
+  },
+  "round102": {
+    "source_pdf": "round100/inputs/source.pdf",
+    "alternate_size": 3072,
+    "native_size": 2080,
+    "complete_export_candidate_root": "round102/exports3072-v1",
+    "pages": 6,
+    "vocal_pitched_onset_duration_matches": 126,
+    "vocal_measures_match": 35,
+    "lyric_text_and_onset_matches": 93,
+    "source_slur_endpoints_match": 24,
+    "ties_exact": [
+      {
+        "source_start_measure": 34,
+        "onset": "2",
+        "source_stop_measure": 35,
+        "pitch": "G4"
+      }
+    ],
+    "vocal_false_dynamics": 0,
+    "fresh_page5": "round102/fresh-experimental-page5-v1",
+    "fresh_geometry_and_ocr": true,
+    "fresh_page5_vocal_notes": 27,
+    "fresh_page5_lyric_characters": 22,
+    "same_source_cached_geometry_and_ocr_used_for_six_page_experiment": true,
+    "workflow_tests": 3,
+    "default_changed": false
+  },
+  "negative_controls": {
+    "higher_resolution_earlier_inputs": 32,
+    "factor": 1.5,
+    "pages_with_clock_changes": 31,
+    "pages_with_fewer_pitched_nodes": 8,
+    "confirmed_wrong_natural": "new-clean-2-4 p1 m3 third note (onset1): native B4 correct, higher Bb4 wrong",
+    "note_counts_are_not_accuracy": true
+  },
+  "next_actions": [
+    "Design source-gated local multi-resolution notehead recovery, preserving good native accidentals and all old notes. Avoid replacing entire pages by more notes or reference-matching.",
+    "New PDF missing heads have both independent HOMR head geometry and high-resolution correct source note tokens: m13 E4, m27 C4, m31 E4. Tests may reference answers; production must not.",
+    "Check lower-staff false start clefs in source m18/19 and inspect original mid-clef context.",
+    "Continue full piano, lyrics/melisma, cross-page and historical cadenza51/51 validation."
+  ],
+  "remaining_full_scope": [
+    "four previous PDFs all notes/rhythm/voices and Chinese lyrics",
+    "three supplied images full accuracy",
+    "Chopin free cadenza51/51 without forced fixed ratio",
+    "new PDF full piano/lyrics placement/melisma/clefs/octaves/cross-page score"
+  ],
+  "general_goal_complete": false,
+  "background_tasks": []
+}

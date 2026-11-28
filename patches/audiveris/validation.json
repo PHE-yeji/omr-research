@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29",
+  "command": "gradlew.bat :app:test --tests org.audiveris.omr.run.RunTableEmptyRoundTripTest --console=plain",
+  "java_home_local": "F:/workspace/.tools/jdk-25.0.5+8",
+  "result": "BUILD SUCCESSFUL",
+  "test_results": {
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "2.14"
+  },
+  "base_commit": "7a36078e7ba0c006052c1f661b949cf9b729f505",
+  "patch_sha256": "d3b8d0fe86c5ebbf50ab00e6665929dcacbb288f8ae7e1cdf5a8dba51fff2659",
+  "test_sha256": "5ad9ee900af3671aba66ab0cfc495c7fffefa0e00026c738e820def3e6a245a7",
+  "initial_environment_issue": "JAVA_HOME/PATH unset; resolved by using existing local JDK for this process only"
+}

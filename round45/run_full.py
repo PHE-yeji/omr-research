@@ -1,0 +1,3 @@
+import hashlib,json,subprocess
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'round45';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();frozen=json.loads((OUT/'stack-integration-frozen.json').read_text());assert all(sha(r['path'])==r['sha256']for r in frozen);cmd=json.loads((ROOT/'round44/full-command.json').read_text());cmd[cmd.index('--out')+1]=str(OUT/'entrypoint-final');cmd[cmd.index('--out'):cmd.index('--out')]=['--source-rest-clocks'];(OUT/'full-command.json').write_text(json.dumps(cmd,indent=2));subprocess.run(cmd,check=True);assert all(sha(r['path'])==r['sha256']for r in frozen);print('Completed original four-page inference with the complete frozen rest stack.')
