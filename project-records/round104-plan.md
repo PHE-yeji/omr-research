@@ -14,7 +14,7 @@
 - [x] Write failing synthetic and local source controls, including erased/interfering glyphs, uncertain voices, overlapping duration, chords, graces, real ties, cross-bar/system cases and input hash mismatch.
 - [x] Implement the generic source-supported tie revision and exact replay/provenance checks.
 - [x] Replay the six-page PDF plus the previous 32 inputs; inspect every changed case. Verify original notes/lyrics/rhythm, true ties, slurs and actual MIDI, with complete fresh-image inference as a separate check.
-- [ ] Run earlier tests, preserve failed probes, verify history seals, and push a separate branch/PR with honest remaining limitations.
+- [x] Run earlier tests, preserve failed probes, verify history seals, and push a separate branch/PR with honest remaining limitations.
 
 ## Completion scope
 
