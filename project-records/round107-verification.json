@@ -1,0 +1,215 @@
+{
+  "date": "2026-11-29",
+  "branch": "codex/source-chord-triplets",
+  "base_branch": "codex/multiscale-head-evidence",
+  "base_commit": "b8fffd8c375d04fb55c52fb3a24e78eec7e4d8f0",
+  "stable_entry": "round101/recognize_page.py",
+  "experimental_entry": "round107/recognize_page.py",
+  "goal_complete": false,
+  "cohort": {
+    "inputs": 38,
+    "all_exports_succeeded": true,
+    "changed_pages": 4,
+    "unchanged_xml_bytes": 34,
+    "groups": 16,
+    "selected_existing_notes": 105,
+    "changed_timing_events": 101,
+    "all_source_identities_and_non_target_events_retained": true,
+    "final_code_plan_and_xml_replay38_exact": true,
+    "all_pages_fresh_model_inference": false
+  },
+  "tests": {
+    "total": 152,
+    "round107": 31,
+    "suites": [
+      {
+        "suite": "round98",
+        "tests": 19,
+        "exit_code": 0,
+        "seconds": 16.2
+      },
+      {
+        "suite": "round99",
+        "tests": 18,
+        "exit_code": 0,
+        "seconds": 32.42
+      },
+      {
+        "suite": "round101",
+        "tests": 8,
+        "exit_code": 0,
+        "seconds": 6.86
+      },
+      {
+        "suite": "round102",
+        "tests": 3,
+        "exit_code": 0,
+        "seconds": 0.11
+      },
+      {
+        "suite": "round103",
+        "tests": 16,
+        "exit_code": 0,
+        "seconds": 5.83
+      },
+      {
+        "suite": "round104",
+        "tests": 23,
+        "exit_code": 0,
+        "seconds": 13.94
+      },
+      {
+        "suite": "round105",
+        "tests": 21,
+        "exit_code": 0,
+        "seconds": 39.61
+      },
+      {
+        "suite": "round106",
+        "tests": 13,
+        "exit_code": 0,
+        "seconds": 2.72
+      },
+      {
+        "suite": "round107",
+        "tests": 31,
+        "exit_code": 0,
+        "seconds": 35.48
+      }
+    ],
+    "all_passed": true,
+    "portable_per_os": 64
+  },
+  "source_controls": {
+    "selected_written_pitch_onset_duration_staff_voice_exact": 105,
+    "manual_reference_used_only_for_evaluation": true,
+    "blind": false,
+    "complete_piano_measures18_19_events": 95,
+    "complete_piano_measures18_19_exact": 90,
+    "remaining_accidental_errors": 5,
+    "additional_complete_staff_measures": [
+      {
+        "page": 1,
+        "measure": 1,
+        "staff": "1",
+        "expected": 37,
+        "actual": 36,
+        "exact": 36
+      },
+      {
+        "page": 1,
+        "measure": 1,
+        "staff": "2",
+        "expected": 37,
+        "actual": 36,
+        "exact": 11
+      },
+      {
+        "page": 4,
+        "measure": 26,
+        "staff": "2",
+        "expected": 32,
+        "actual": 32,
+        "exact": 32
+      },
+      {
+        "page": 5,
+        "measure": 30,
+        "staff": "2",
+        "expected": 43,
+        "actual": 43,
+        "exact": 43
+      },
+      {
+        "page": 5,
+        "measure": 29,
+        "staff": "2",
+        "expected": 24,
+        "actual": 24,
+        "exact": 24
+      },
+      {
+        "page": 5,
+        "measure": 28,
+        "staff": "2",
+        "expected": 24,
+        "actual": 24,
+        "exact": 12
+      }
+    ]
+  },
+  "actual_midi": {
+    "selected_notes": 105,
+    "toolkit_element_pitch_matched": 105,
+    "unique_raw_midi_matches": 104,
+    "relative_onsets_verified_within_one_tick": 99,
+    "durations_verified_within_one_tick": 90,
+    "all_fields_verified": 85,
+    "ambiguous_same_pitch_identity": 1,
+    "unique_notes_two_tick_short": 14,
+    "all_selected_passed": false,
+    "ambiguous_anchor_group_relative_onsets_unverified": 6,
+    "timing_tolerance_ticks": 1,
+    "global_page_clock_verified": false
+  },
+  "previous_controls": {
+    "vocal_notes": 126,
+    "vocal_lyrics": 93,
+    "vocal_slurs": 24,
+    "expected_midi_attacks": 125,
+    "clef_related_midi_pitches": 17,
+    "source_checked_recoveries": 11,
+    "clean_written_and_actual_midi_notes": 48,
+    "all_passed": true
+  },
+  "fresh_page3": {
+    "source_to_final_pipeline_succeeded": true,
+    "xml_bytes_equal_to_cached": true,
+    "piano_exact_events": 90,
+    "piano_expected_events": 95,
+    "selected_actual_midi_notes": 15
+  },
+  "synthetic_midi_rounding_reproduction": {
+    "synthetic_only": true,
+    "input_notes": 192,
+    "actual_notes": 192,
+    "ticks_per_beat": 120,
+    "expected_duration_ticks": 20.0,
+    "actual_duration_histogram": {
+      "19": 178,
+      "18": 7,
+      "20": 7
+    },
+    "durations_beyond_one_tick": 7,
+    "verovio_version": "6.4.1[undefined]"
+  },
+  "prior_seals": {
+    "files": 10490,
+    "all_hashes_unchanged": true
+  },
+  "visual_qa": {
+    "pages": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "renderer": "sharp/librsvg",
+    "white_background": true,
+    "viewed": true,
+    "whole_score_visual_accuracy_verified": false
+  },
+  "ci": {
+    "status": "pending_push",
+    "portable_per_os": 64
+  },
+  "private_scores_models_predictions_references_uploaded": false,
+  "whole_score_accuracy_verified": false,
+  "preserved_failures": [
+    "all-groups-source-midi-v3.log: source voice-label mapping corrected in evaluation reference v4 only",
+    "all-groups-source-midi-v4.log: two-tick duration failure",
+    "all-groups-source-midi-diagnostic-v5.log: same-pitch MIDI ambiguity",
+    "cli-midi-negative-v1.json: diagnostic saved and process exited1",
+    "midi-inspection-red-v1.log and midi-coverage-red-v1.log: regression tests fail before evaluator changes"
+  ]
+}

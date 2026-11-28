@@ -22,6 +22,8 @@ python -m unittest discover -s round104 -p test_tree_contract.py -v
 python -m unittest discover -s round105 -p test_clef_state.py -v
 python -m unittest discover -s round105 -p test_clef_contract.py -v
 python -m unittest discover -s round106 -p test_scale_fusion.py -v
+python -m unittest discover -s round107 -p test_timeline.py -v
+python -m unittest discover -s round107 -p test_existing_readings.py -v
 ```
 
 GitHub Actions 在 Linux 和 Windows 运行上述检查。它们验证源码边界和工作流组装，不代表图片识别准确率。
@@ -49,6 +51,7 @@ python -X utf8 round104/recognize_page.py --image INPUT.png --factor 1.476923076
 python tools/fetch_clef_fonts.py
 python -X utf8 round105/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_CLEF_CONTEXT_DIRECTORY
 python -X utf8 round106/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_PAIRED_SCALE_DIRECTORY
+python -X utf8 round107/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_CHORD_TRIPLET_DIRECTORY
 ```
 
 输出目录必须全新。第二条是分辨率实验，不能按音符更多自动选胜者。它恢复部分漏音，也可能破坏原本正确的还原号。第三条保留原生读数，只追加有原图与独立几何支持的漏音，仍是实验入口；已有两组假延音线未修。
@@ -60,6 +63,8 @@ Round105 进一步验证开头谱号和同物理谱表内承接；字体须先�
 Round106 按固定倍率计算主尺寸，再使用小32像素的相邻尺寸。只追加原生没有、且由原图墨迹、独立几何和严格模型字段支持的符头；不按人工答案或数量选择整页。原生字段保留，新增音符的完整节奏仍需另行核对。模型未定比例的连音原标签保留，不转换为固定比例。
 
 本地完整回归可运行 `python -X utf8 round106/run_tests.py --out NEW_TEST_DIRECTORY`；该命令包含依赖本地私有数据的测试。GitHub Actions 只执行其中的可移植测试。
+
+Round107 在完整导出后依据原图印刷3、共同符干和双符梁作局部时序事务，保留音高、声部、来源和全部非目标事件。完整本地测试用 `python -X utf8 round107/run_tests.py --out NEW_TEST_DIRECTORY`。选中组的实际MIDI评估用 `python -X utf8 round107/evaluate_midi_groups.py --candidate CANDIDATE.musicxml --reference EVALUATION_ONLY.json --out NEW_RESULT.json --collect-failures`；参照必须覆盖该页所有选中组，诊断会保存全部结果并在任一未通过时退出1。没有此选项时保持严格失败模式。参照绝不能传入识别入口；未标固定比例的华彩不受本步骤处理。
 
 ## 数据与依赖
 
