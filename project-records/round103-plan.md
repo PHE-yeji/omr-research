@@ -23,7 +23,7 @@
 - [x] Implement the source-supported append operation and replay the owning writer.
 - [x] Evaluate the six-page PDF and the prior 32-image cohort, including the verified B-natural regression. Inspect changed source crops; do not auto-promote unverified changes.
 - [x] Exercise a fresh-image entry with new geometry/OCR and run older regression suites.
-- [ ] Record actual results and remaining failures, run portable CI checks, and push the branch for review.
+- [x] Record actual results and remaining failures, run portable CI checks, and push the branch for review.
 
 ## Review focus
 
