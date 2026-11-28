@@ -22,3 +22,5 @@ jobs:
         run: python -m unittest discover -s round98 -p test_fresh_stages.py -v
       - name: Test experimental resolution workflow
         run: python -m unittest discover -s round102 -p "test_*.py" -v
+      - name: Test source-supported missing head recovery
+        run: python -m unittest discover -s round103 -p test_missing_heads.py -v

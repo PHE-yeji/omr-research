@@ -1,0 +1,45 @@
+{
+  "upstream": "https://github.com/phkoonce/MusicOCR",
+  "commit": "545b484354f997629671b642a69c6db0590a0b64",
+  "tested_source_files": [
+    "musicocr/engines/copisteria/detect.py",
+    "musicocr/engines/copisteria/second_pass.py"
+  ],
+  "test_command": "python -m pytest tests/test_copisteria_tooling.py -k 'union or merge_second_pass' -q",
+  "upstream_tests_passed": 4,
+  "tests_deselected": 37,
+  "external_code_copied_into_project": false,
+  "cached_same_source_six_page_comparison": [
+    {
+      "page": 1,
+      "gap_bars_replaced": 0,
+      "reason": "no gap bar was filled (0 gap bar(s))"
+    },
+    {
+      "page": 2,
+      "gap_bars_replaced": 1,
+      "reason": "1 of 1 gap bar(s) filled"
+    },
+    {
+      "page": 3,
+      "gap_bars_replaced": 0,
+      "reason": "no gap bar was filled (0 gap bar(s))"
+    },
+    {
+      "page": 4,
+      "gap_bars_replaced": 0,
+      "reason": "divisions differ between the two readings"
+    },
+    {
+      "page": 5,
+      "gap_bars_replaced": 1,
+      "reason": "1 of 1 gap bar(s) filled"
+    },
+    {
+      "page": 6,
+      "gap_bars_replaced": 0,
+      "reason": "no gap bar was filled (0 gap bar(s))"
+    }
+  ],
+  "outcome": "Two explicit-gap pages can be spliced; page4 source m27 missing head has no explicit gap and divisions differ. New local head recovery preserves native symbol IDs and tokens instead of replacing bars."
+}

@@ -16,6 +16,7 @@
 python tools/check_repository.py
 python -m unittest discover -s round98 -p test_fresh_stages.py -v
 python -m unittest discover -s round102 -p 'test_*.py' -v
+python -m unittest discover -s round103 -p test_missing_heads.py -v
 ```
 
 GitHub Actions 在 Linux 和 Windows 运行上述检查。它们验证源码边界和工作流组装，不代表图片识别准确率。
@@ -38,9 +39,10 @@ python -X utf8 -m unittest discover -s round102 -p 'test_*.py' -v
 ```sh
 python -X utf8 round101/recognize_page.py --image INPUT.png --out NEW_DIRECTORY
 python -X utf8 round102/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_EXPERIMENT_DIRECTORY
+python -X utf8 round103/recognize_page.py --image INPUT.png --factor 1.476923076923077 --out NEW_LOCAL_RECOVERY_DIRECTORY
 ```
 
-输出目录必须全新。第二条是分辨率实验，不能按音符更多自动选胜者。它恢复部分漏音，也可能破坏原本正确的还原号。
+输出目录必须全新。第二条是分辨率实验，不能按音符更多自动选胜者。它恢复部分漏音，也可能破坏原本正确的还原号。第三条保留原生读数，只追加有原图与独立几何支持的漏音，仍是实验入口；已有两组假延音线未修。
 
 ## 数据与依赖
 

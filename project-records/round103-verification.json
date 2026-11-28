@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-29",
+  "stable_default": "round101",
+  "experiment": "round103",
+  "native_symbols_and_tokens_preserved": true,
+  "new_pdf": {
+    "pages": 6,
+    "added_source_supported_heads": 42,
+    "added_vocal_heads_verified": 3,
+    "added_piano_heads_visual_only": 39,
+    "vocal_written_pitch_onset_duration_reference_matches": 126,
+    "lyric_text_and_onset_reference_matches": 93,
+    "matched_slur_spans": 22,
+    "expected_slur_spans": 24,
+    "false_vocal_dynamics": 0,
+    "missing_original_source_ids": 0,
+    "remaining_spurious_tie_spans": 2,
+    "source_m13_m31_actual_d4_midi_attacks_per_group": 1,
+    "source_m13_m31_expected_d4_attacks_per_group": 2,
+    "piano_all_notes_and_rhythm_verified": false
+  },
+  "fresh_image": {
+    "page": 5,
+    "new_detection_geometry_ocr": true,
+    "vocal_written_events": 27,
+    "lyrics": 22,
+    "final_xml_equals_cached_same_source_export": true,
+    "candidate_sha256": "ce626480333167ea94de133b4f4b424e7a1ebf1e738eef7ec47423a5790bbaf6"
+  },
+  "previous_inputs": {
+    "raw_checked": 32,
+    "raw_unchanged_pages": 24,
+    "changed_pages": 8,
+    "added_notes_source_pitch_onset_duration_verified": 9,
+    "full_export_replays": 12,
+    "unchanged_exercise_photo_final_xml": 4,
+    "correct_native_b_natural_retained": true,
+    "old_notes_pitch_duration_onset_lyrics_voices_staves_ties_preserved": true,
+    "restored_lyric": "江"
+  },
+  "tests": {
+    "portable_new": 13,
+    "local_new": 3,
+    "older_regression": 48,
+    "total_project": 64,
+    "external_community_tests": 4,
+    "full_gpu_ci": false
+  },
+  "sealed_history": [
+    {
+      "round": 99,
+      "files_verified": 566,
+      "mismatches": 0
+    },
+    {
+      "round": 100,
+      "files_verified": 828,
+      "mismatches": 0
+    },
+    {
+      "round": 101,
+      "files_verified": 527,
+      "mismatches": 0
+    },
+    {
+      "round": 102,
+      "files_verified": 729,
+      "mismatches": 0
+    }
+  ],
+  "general_goal_complete": false,
+  "next_issue": "Resolve same-voice intervening recovered note: native D–E–D slur misread as a non-adjacent D→D tie; preserve genuine ties, chords and polyphony."
+}
