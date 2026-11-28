@@ -14,7 +14,7 @@
 - [x] Write failing complete-glyph and state-context tests; implement the minimal general fixes.
 - [x] Produce new source-proved readings, replay all six PDF pages and older 32 inputs, and inspect every changed context/pitch.
 - [x] Independently verify affected written notes/clefs and MIDI while preserving existing 126 vocal events, 93 lyrics, 24 slurs, 125 attacks and true ties.
-- [ ] Run fresh-image inference, appropriate regressions and prior seals; push code/tests/evidence on its own branch/PR. Whole score/free-cadenza/lyrics objective remains open until fully proved.
+- [x] Run fresh-image inference, appropriate regressions and prior seals; push code/tests/evidence on its own branch/PR. Whole score/free-cadenza/lyrics objective remains open until fully proved.
 
 Ruling: source carry is limited to one physical staff with a proved previous ending clef; no cross-system guess is added. Candidate-staff scanning only proposes pixel inspections. Unexamined staves are not reported as failed pixel reads.
 

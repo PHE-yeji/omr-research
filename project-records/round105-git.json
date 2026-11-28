@@ -1,0 +1,20 @@
+{
+  "repository": "PHE-yeji/omr-research",
+  "branch": "codex/source-clef-context",
+  "base_branch": "codex/source-tie-context",
+  "feature_commit": "2387c990a57c473f37f5a8a11012955362db6376",
+  "pull_request": 3,
+  "draft": true,
+  "merged": false,
+  "stable_default_changed": false,
+  "ci": {
+    "push_run": 46174960904,
+    "pull_request_run": 46175015870,
+    "windows": "success",
+    "linux": "success",
+    "portable_tests_per_os": 46,
+    "private_score_gpu_tests_in_ci": false
+  },
+  "private_score_images_models_fonts_uploaded": false,
+  "whole_recognition_goal_complete": false
+}
